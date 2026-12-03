@@ -6,12 +6,12 @@ import { sendResponse } from "../utils/sendResponse";
 
 const COOKIE = "refreshToken";
 
-/** La cookie solo viaja a las rutas de auth y JavaScript no puede leerla. */
+/** La cookie solo viaja a la renovación de sesión y JavaScript no puede leerla. */
 const cookieOptions: CookieOptions = {
   httpOnly: true,
   secure: !config.isDev,
   sameSite: "strict",
-  path: `/api/${config.apiVersion}/auth`,
+  path: `/api/${config.apiVersion}/auth/refresh`,
 };
 
 function setRefreshCookie(res: Response, token: string): void {

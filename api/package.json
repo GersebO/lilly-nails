@@ -13,9 +13,9 @@
     "db:migrate": "dbmate --no-dump-schema --migrations-dir migrations up",
     "db:rollback": "dbmate --no-dump-schema --migrations-dir migrations down",
     "db:status": "dbmate --no-dump-schema --migrations-dir migrations status",
-    "db:seed": "tsc && node dist/scripts/seedData.js",
-    "db:set-whatsapp": "tsc && node dist/scripts/setWhatsapp.js",
-    "db:seed-admin": "tsc && node dist/scripts/seedAdmin.js"
+    "db:seed": "tsc --outDir .cli && node .cli/scripts/seedData.js",
+    "db:set-whatsapp": "tsc --outDir .cli && node .cli/scripts/setWhatsapp.js",
+    "db:seed-admin": "tsc --outDir .cli && node .cli/scripts/seedAdmin.js"
   },
   "dependencies": {
     "bcryptjs": "^3.0.2",

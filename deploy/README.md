@@ -19,6 +19,18 @@
 | Respaldar ahora | `bash deploy/backup.sh --force` |
 | Probar la restauración | `bash deploy/restore.sh --test` |
 | Preparar una copia para sacar de la VM | `bash deploy/export-backup.sh` |
+| Crear la administradora o cambiar su contraseña | `yarn --cwd api db:seed-admin` |
+
+## Volver a la versión anterior
+`deploy.sh` guarda la publicación previa en `build/`. Si la nueva falla:
+
+```bash
+rm -rf api/dist && mv build/api.old api/dist
+rm -rf build/web && mv build/web.old build/web
+pm2 restart lilly-api lilly-web
+```
+
+Esto no revierte migraciones ni dependencias.
 
 ## Cloudflare
 En Zero Trust → Networks → Tunnels → tu túnel → Public Hostnames, sin modificar los existentes:

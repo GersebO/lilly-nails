@@ -26,3 +26,15 @@ export const authLimiter = rateLimit({
   },
   skipSuccessfulRequests: true,
 });
+
+export const bookingPublicLimiter = rateLimit({
+  windowMs: 15 * 60 * 1000,
+  max: 10,
+  standardHeaders: "draft-7",
+  legacyHeaders: false,
+  message: {
+    success: false,
+    data: null,
+    error: "Enviaste varias solicitudes seguidas. Intenta en unos minutos.",
+  },
+});

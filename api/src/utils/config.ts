@@ -24,7 +24,7 @@ const config = {
     host: requireEnv("DB_HOST", "127.0.0.1"),
     port: parseInt(requireEnv("DB_PORT", "5435"), 10),
     name: requireEnv("DB_NAME", "lilly_nails"),
-    user: requireEnv("DB_USER", "lilly_nails_user"),
+    user: requireEnv("DB_USER", "lilly"),
     password: requireEnv("DB_PASSWORD"),
     poolMax: parseInt(requireEnv("DB_POOL_MAX", "20"), 10),
     ssl: requireEnv("DB_SSL", "false") === "true",

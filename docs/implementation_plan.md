@@ -4,9 +4,9 @@
 - **Versión:** 1
 - **Fecha:** 2026-12-03
 - **Documentos de entrada:**
-  - [ESPEC-lilly-nails.md](file:///c:/Users/German/Desktop/German-Proyectos/lilly-nails/ESPEC-lilly-nails.md)
-  - [lilly_nails_05_landing_page.html](file:///c:/Users/German/Desktop/German-Proyectos/lilly-nails/lilly_nails_05_landing_page.html)
-- **Base metodológica y técnica:** [Agentes-Skills-work](file:///c:/Users/German/Desktop/German-Proyectos/agentes_skills/Agentes-Skills-work/AGENTS.md) (`db-guide 2026-11`, `api-guide 3.3`, `frontend-guide 2.4`, `storybook-guide 1.0`, skills `desarrollar-tarea` / `crear-entidad-db` / `crear-entidad-api` / `crear-entidad-front` / `componente-ui`, subagentes `analista` y `revisor`, hooks y `scripts/check-standards.mjs`).
+  - [ESPEC-lilly-nails.md](referencia/ESPEC-lilly-nails.md)
+  - [lilly_nails_05_landing_page.html](referencia/lilly_nails_05_landing_page.html)
+- **Base metodológica y técnica:** [Agentes-Skills-work](../AGENTS.md) (`db-guide 2026-11`, `api-guide 3.3`, `frontend-guide 2.4`, `storybook-guide 1.0`, skills `desarrollar-tarea` / `crear-entidad-db` / `crear-entidad-api` / `crear-entidad-front` / `componente-ui`, subagentes `analista` y `revisor`, hooks y `scripts/check-standards.mjs`).
 
 ---
 
@@ -14,7 +14,7 @@
 
 Construir la aplicación web de **lilly.nails.05** (emprendimiento de manicura de Ayline en San Joaquín, Santiago) utilizando **`Agentes-Skills-work` como base estructural, arquitectónica y de calidad** de todo el repositorio:
 
-1. **Sitio público** fiel en identidad visual, orden y contenido a [lilly_nails_05_landing_page.html](file:///c:/Users/German/Desktop/German-Proyectos/lilly-nails/lilly_nails_05_landing_page.html), alimentado desde PostgreSQL y configuración editable.
+1. **Sitio público** fiel en identidad visual, orden y contenido a [lilly_nails_05_landing_page.html](referencia/lilly_nails_05_landing_page.html), alimentado desde PostgreSQL y configuración editable.
 2. **Flujo de solicitud de cita** (componente único en modal y sección `#contacto`) que persiste en base de datos y abre WhatsApp de forma confiable incluso en iPhone / navegador interno de Instagram y aun si la API falla.
 3. **Panel privado `/admin`** mobile-first para gestionar solicitudes, servicios, galería con procesamiento seguro de imágenes y configuración del negocio sin tocar código.
 
@@ -22,7 +22,7 @@ Construir la aplicación web de **lilly.nails.05** (emprendimiento de manicura d
 
 ## 2. Contexto actual (análisis de solo lectura)
 
-- **Repositorio destino:** `c:\Users\German\Desktop\German-Proyectos\lilly-nails` ya es un repo Git en rama `main` (`c491f6b Initial commit`) con `README.md`, más dos archivos sin trackear en la raíz: `ESPEC-lilly-nails.md` y `lilly_nails_05_landing_page.html`.
+- **Repositorio destino:** `lilly-nails` ya es un repo Git en rama `main` (`c491f6b Initial commit`) con `README.md`, más dos archivos sin trackear en la raíz: `ESPEC-lilly-nails.md` y `lilly_nails_05_landing_page.html`.
 - **Entorno local detectado:** Node `v26.13.0`, Yarn `1.22.22`.
 - **Estado de código:** vacío (proyecto greenfield). No hay `api/`, `app/`, migraciones ni `Agentes-Skills-work` instalado todavía.
 - **Regla rectora (`ESPEC-lilly-nails.md` §0):** la especificación define **qué** construir; `Agentes-Skills-work` define **cómo** construirlo. Si hay choque con lo sugerido en la sección 8 de la especificación, **mandan las convenciones de `Agentes-Skills-work`** y se documenta el ajuste.

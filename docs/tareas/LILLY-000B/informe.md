@@ -51,7 +51,7 @@ La base de la Fase 0 quedó verificada en esta VM. Lilly tiene su propia base Po
 | Hallazgo | Propuesta |
 |---|---|
 | `api/src/utils/config.ts`: el usuario por defecto sigue siendo `lilly_nails_user`; la base usa `lilly` | LILLY-001A |
-| `docs/implementation_plan.md`: enlaces `file:///c:/Users/...` rotos, que versionan un nombre de usuario y rutas locales | Limpiar antes del push, si lo apruebas |
+| `docs/implementation_plan.md`: enlaces a rutas locales de otro equipo, rotos | **Corregido** después de la revisión, a pedido del usuario. Sigue en el historial de la rama: integrar con *squash* |
 | `docs/plan-adaptado.md`: "(`la subred local`)" mal formateado | LILLY-001A |
 | Las pruebas cargan `api/.env`, que apunta a la base `lilly_nails` de producción | LILLY-001A: las de integración deben fijar `lilly_nails_dev` |
 
@@ -78,4 +78,3 @@ Límite señalado por el revisor en CA-5: no tuvo la foto previa y solo comprob�
 
 ## Decisiones que necesita tomar el usuario
 - Hacer push, PR y merge de la rama.
-- Decidir si se limpian los enlaces locales de `docs/implementation_plan.md` antes del push.

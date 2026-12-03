@@ -16,6 +16,7 @@ storybook-static/
 coverage/
 *.tsbuildinfo
 next-env.d.ts
+/app/AGENTS.md
 
 # Environment
 .env

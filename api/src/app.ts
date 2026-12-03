@@ -28,10 +28,10 @@ app.use(cookieParser());
 app.use(requestLogger);
 
 app.get("/health", async (_req, res) => {
+  let client;
   try {
-    const client = await pool.connect();
+    client = await pool.connect();
     await client.query("SELECT 1");
-    client.release();
 
     res.status(200).json({
       status: "ok",
@@ -48,6 +48,8 @@ app.get("/health", async (_req, res) => {
       timestamp: new Date().toISOString(),
       db: "disconnected",
     });
+  } finally {
+    client?.release();
   }
 });
 

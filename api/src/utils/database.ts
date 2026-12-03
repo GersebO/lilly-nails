@@ -29,14 +29,16 @@ pool.on("error", (err) => {
 });
 
 export async function testConnection(): Promise<void> {
+  let client;
   try {
-    const client = await pool.connect();
+    client = await pool.connect();
     await client.query("SELECT NOW()");
-    client.release();
     logger.info("Conexión a base de datos verificada correctamente");
   } catch (err) {
     logger.fatal({ err }, "No se pudo conectar a la base de datos");
     process.exit(1);
+  } finally {
+    client?.release();
   }
 }
 

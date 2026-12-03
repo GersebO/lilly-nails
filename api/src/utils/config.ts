@@ -40,7 +40,7 @@ const config = {
 
   corsAllowedOrigins: requireEnv(
     "CORS_ALLOWED_ORIGINS",
-    "http://localhost:3030",
+    "http://localhost:3030,http://127.0.0.1:3030",
   )
     .split(",")
     .map((origin) => origin.trim())

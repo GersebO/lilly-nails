@@ -90,6 +90,7 @@
   --primary-foreground: #ffffff;
 
   --background: #fff9fa;
+  --background-end: #faf5ff;
   --foreground: #382229;
   --card: #ffffff;
   --card-foreground: #382229;
@@ -122,7 +123,12 @@ html {
 
 body {
   font-family: var(--font-sans);
-  background: linear-gradient(135deg, #fff9fa 0%, #fff0f5 50%, #faf5ff 100%);
+  background: linear-gradient(
+    135deg,
+    var(--background) 0%,
+    var(--rose-blush) 50%,
+    var(--background-end) 100%
+  );
   color: var(--foreground);
   min-height: 100vh;
 }

@@ -20,6 +20,7 @@ export const authLimiter = rateLimit({
   max: 10,
   standardHeaders: "draft-7",
   legacyHeaders: false,
+  keyGenerator: (req) => rateLimitKey(req.ip),
   message: {
     success: false,
     data: null,

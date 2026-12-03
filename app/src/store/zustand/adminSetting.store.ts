@@ -1,7 +1,7 @@
 import { create } from 'zustand'
 import type { IPublicSettings, ISettingUpsertPayload } from '@/store/interfaces/setting.interface'
 import { settingService } from '@/store/services/setting.service'
-import { IDLE, LOADING, failed, type IRequestState } from './request'
+import { IDLE, LOADING, NO_ERROR, failed, type IRequestState } from './request'
 
 interface AdminSettingState extends IRequestState {
   /** Configuración como objeto clave → valor; null mientras no se haya cargado. */
@@ -55,5 +55,5 @@ export const useAdminSettingStore = create<AdminSettingState>((set) => ({
     }
   },
 
-  settingClearError: () => set(IDLE),
+  settingClearError: () => set(NO_ERROR),
 }))

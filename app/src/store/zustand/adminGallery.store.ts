@@ -1,7 +1,7 @@
 import { create } from 'zustand'
 import type { IGalleryEditPayload, IGalleryItem, IGalleryUploadPayload } from '@/store/interfaces/galleryItem.interface'
 import { galleryItemService } from '@/store/services/galleryItem.service'
-import { IDLE, LOADING, failed, type IRequestState } from './request'
+import { IDLE, LOADING, NO_ERROR, failed, type IRequestState } from './request'
 
 interface AdminGalleryState extends IRequestState {
   galleryList: IGalleryItem[] | null
@@ -53,5 +53,5 @@ export const useAdminGalleryStore = create<AdminGalleryState>((set) => ({
     }
   },
 
-  galleryClearError: () => set(IDLE),
+  galleryClearError: () => set(NO_ERROR),
 }))

@@ -5,6 +5,7 @@ import { PhotoPicker } from '@/components/ui/molecules/photo-picker'
 import { FieldsForm, type FieldDefinition, type FieldValues } from '@/components/ui/organisms/fields-form'
 import { useAdminGallery } from '@/store/hooks/useAdminGallery.hook'
 import type { IGalleryItem } from '@/store/interfaces/galleryItem.interface'
+import { parsePosition } from '@/utils/adminForms'
 import { PHOTO_TYPES, photoUrl } from '@/utils/photo'
 import { usePhotoPick } from '@/utils/usePhotoPick'
 
@@ -33,11 +34,12 @@ export function GalleryEditor({ item, nextOrder, onSaved }: { item: IGalleryItem
       title: String(values.title).trim(),
       subtitle: String(values.subtitle).trim(),
       description: String(values.description).trim(),
-      sortOrder: Number(values.sortOrder) || 0,
+      sortOrder: parsePosition(String(values.sortOrder)),
       published: Boolean(values.published),
     }
     const found = {
       ...(!data.title && { title: 'Escribe un título' }),
+      ...(Number.isNaN(data.sortOrder) && { sortOrder: 'La posición es un número' }),
       ...(!item && !photo.file && { photo: 'Elige una foto' }),
     }
     setErrors(found)

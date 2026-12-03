@@ -1,7 +1,7 @@
 import { create } from 'zustand'
 import type { IService, IServiceUpsertPayload } from '@/store/interfaces/service.interface'
 import { serviceService } from '@/store/services/service.service'
-import { IDLE, LOADING, failed, type IRequestState } from './request'
+import { IDLE, LOADING, NO_ERROR, failed, type IRequestState } from './request'
 
 interface AdminServiceState extends IRequestState {
   serviceList: IService[] | null
@@ -52,5 +52,5 @@ export const useAdminServiceStore = create<AdminServiceState>((set) => ({
     }
   },
 
-  serviceClearError: () => set(IDLE),
+  serviceClearError: () => set(NO_ERROR),
 }))

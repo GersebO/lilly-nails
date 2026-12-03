@@ -35,6 +35,7 @@ export function ServiceEditor({ service, nextOrder, onSaved }: { service: IServi
     const found = {
       ...(!payload.name && { name: 'Escribe el nombre' }),
       ...(Number.isNaN(payload.priceClp) && { priceClp: 'Escribe el precio solo con números' }),
+      ...(Number.isNaN(payload.sortOrder) && { sortOrder: 'La posición es un número' }),
     }
     setErrors(found)
     if (Object.keys(found).length === 0) void serviceUpsert(payload).then((done) => done && onSaved())

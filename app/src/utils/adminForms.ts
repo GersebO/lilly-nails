@@ -56,6 +56,9 @@ export function parsePrice(value: string): number {
   return /^\d+$/.test(clean) ? Number(clean) : Number.NaN
 }
 
+/** Vacío es 0; cualquier otra cosa que no sea un número entero queda como no número. */
+export const parsePosition = (value: string) => (value.trim() === '' ? 0 : /^\d{1,4}$/.test(value.trim()) ? Number(value) : Number.NaN)
+
 export function formToService(id: string | undefined, form: Record<string, string | boolean>): IServiceUpsertPayload {
   return {
     id,
@@ -66,7 +69,7 @@ export function formToService(id: string | undefined, form: Record<string, strin
     description: String(form.description).trim(),
     features: lines(String(form.features)),
     icon: String(form.icon),
-    sortOrder: Number(form.sortOrder) || 0,
+    sortOrder: parsePosition(String(form.sortOrder)),
     featured: Boolean(form.featured),
     active: Boolean(form.active),
   }

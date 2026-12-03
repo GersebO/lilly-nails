@@ -1,7 +1,7 @@
 import { create } from 'zustand'
 import type { IBookingRequest, IBookingUpsertPayload } from '@/store/interfaces/bookingRequest.interface'
 import { bookingRequestService } from '@/store/services/bookingRequest.service'
-import { IDLE, LOADING, failed, type IRequestState } from './request'
+import { IDLE, LOADING, NO_ERROR, failed, type IRequestState } from './request'
 
 interface AdminBookingState extends IRequestState {
   /** null mientras no se haya cargado. */
@@ -51,5 +51,5 @@ export const useAdminBookingStore = create<AdminBookingState>((set) => ({
     }
   },
 
-  bookingClearError: () => set(IDLE),
+  bookingClearError: () => set(NO_ERROR),
 }))

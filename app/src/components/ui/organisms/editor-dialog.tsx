@@ -25,6 +25,8 @@ export interface EditorDialogProps {
 export function EditorDialog({ open, title, description, removeLabel, onClose, onRemove, children }: EditorDialogProps) {
   const [confirming, setConfirming] = React.useState(false)
   const close = () => { setConfirming(false); onClose() }
+  // Si la ventana se cerró desde fuera (por ejemplo al guardar), la pregunta no queda abierta
+  if (!open && confirming) setConfirming(false)
 
   return (
     <Dialog open={open} onOpenChange={(next) => !next && close()}>

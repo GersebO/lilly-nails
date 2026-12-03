@@ -96,11 +96,54 @@ try {
   ok('mi negocio: valida el número, lo guarda y guarda los textos')
   if (SHOT_DIR) await page.screenshot({ path: `${SHOT_DIR}/negocio.png` })
 
+  // Fotos: perfil y galería. La captura de pantalla sirve de foto de ejemplo
+  const sample = { name: 'foto.png', mimeType: 'image/png', buffer: await page.screenshot() }
+  await page.getByRole('button', { name: /Foto de perfil/ }).click()
+  await page.locator('#profile-photo').setInputFiles(sample)
+  await page.getByRole('button', { name: 'Guardar foto' }).click()
+  await page.getByText('Con foto').waitFor()
+
+  await page.getByRole('link', { name: 'Galería' }).click()
+  await page.getByRole('button', { name: 'Subir foto' }).click()
+  await page.getByRole('button', { name: 'Guardar' }).click()
+  await page.getByText('Elige una foto').waitFor()
+  await page.locator('#gallery-photo').setInputFiles({ name: 'nota.jpg', mimeType: 'image/jpeg', buffer: Buffer.from('no soy una foto') })
+  await page.getByLabel('Título').fill('Trabajo de prueba')
+  await page.getByRole('button', { name: 'Guardar' }).click()
+  await page.getByText('El archivo no es una foto válida').waitFor()
+  // HEIC_SAMPLE permite repetir el recorrido con una foto real de iPhone
+  await page.locator('#gallery-photo').setInputFiles(process.env.HEIC_SAMPLE || sample)
+  await page.getByRole('button', { name: 'Guardar' }).click()
+  await page.getByRole('dialog').waitFor({ state: 'detached', timeout: 60000 })
+  await page.getByRole('button', { name: /Trabajo de prueba/ }).waitFor()
+  assert.ok(await noHorizontalScroll())
+  if (SHOT_DIR) await page.screenshot({ path: `${SHOT_DIR}/galeria.png` })
+  ok('fotos: sube perfil y trabajo, y rechaza un archivo falso')
+
   // El sitio público muestra los cambios sin volver a publicar
   await page.goto(SITE)
   await page.getByText('$13.500').first().waitFor()
   await page.getByText('Servicio de prueba').first().waitFor()
-  ok('el sitio muestra los cambios sin recompilar')
+  const loaded = (locator) => locator.evaluate((img) => img.decode().then(() => img.naturalWidth > 0))
+  const profile = page.getByRole('img', { name: /Foto de/ })
+  await profile.scrollIntoViewIfNeeded()
+  assert.ok(await loaded(profile))
+  await page.getByRole('button', { name: 'Ver detalle de Trabajo de prueba' }).click()
+  assert.ok(await loaded(page.getByRole('dialog').getByRole('img')))
+  if (SHOT_DIR) await page.screenshot({ path: `${SHOT_DIR}/sitio-foto.png` })
+  await page.keyboard.press('Escape')
+  ok('el sitio muestra precios y fotos nuevos sin recompilar')
+
+  // Ocultar la saca del sitio
+  await page.goto(`${SITE}/admin/gallery`)
+  await page.getByRole('button', { name: /Trabajo de prueba/ }).click()
+  await page.getByLabel('Publicada en el sitio').uncheck()
+  await page.getByRole('button', { name: 'Guardar' }).click()
+  await page.getByText('Oculta').waitFor()
+  await page.goto(SITE)
+  await page.getByRole('button', { name: 'Ver detalle de French Floral' }).waitFor()
+  assert.equal(await page.getByRole('button', { name: 'Ver detalle de Trabajo de prueba' }).count(), 0)
+  ok('una foto oculta deja de verse en el sitio')
 
   await page.goto(`${SITE}/admin/bookings`)
   await page.getByRole('button', { name: 'Cerrar sesión' }).first().click()

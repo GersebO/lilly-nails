@@ -9,7 +9,7 @@ module.exports = {
       cwd: path.join(root, 'api'), // dotenv lee la configuración de api/ desde aquí
       script: 'dist/server.js',
       env: { NODE_ENV: 'production' },
-      max_memory_restart: '400M',
+      max_memory_restart: '700M', // procesar una foto grande de iPhone sube el consumo un momento
       kill_timeout: 30000,
     },
     {

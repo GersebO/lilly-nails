@@ -8,6 +8,8 @@ interface AdminSettingState extends IRequestState {
   values: Partial<IPublicSettings> | null
   settingGetAll: () => Promise<void>
   settingSave: (payloads: ISettingUpsertPayload[]) => Promise<boolean>
+  /** null quita la foto. */
+  settingSetProfilePhoto: (photo: File | null) => Promise<boolean>
   settingClearError: () => void
 }
 
@@ -37,6 +39,18 @@ export const useAdminSettingStore = create<AdminSettingState>((set) => ({
       return true
     } catch (err) {
       set(failed(err, 'No se pudo guardar'))
+      return false
+    }
+  },
+
+  settingSetProfilePhoto: async (photo) => {
+    set(LOADING)
+    try {
+      const { data } = photo ? await settingService.uploadProfilePhoto(photo) : await settingService.removeProfilePhoto()
+      set((state) => ({ ...IDLE, values: { ...state.values, profileImagePath: data.data!.value as string | null } }))
+      return true
+    } catch (err) {
+      set(failed(err, 'No se pudo guardar la foto'))
       return false
     }
   },

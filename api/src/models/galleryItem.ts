@@ -25,3 +25,11 @@ export function upsert(data: UpsertGalleryItemInput): Promise<GalleryItem> {
     data.sortOrder,
   ]);
 }
+
+export function getById(id: string): Promise<GalleryItem> {
+  return dbQuery<GalleryItem>(queries.getById, [id]);
+}
+
+export function remove(id: string): Promise<GalleryItem[]> {
+  return dbQuery<GalleryItem[]>(queries.remove, [id]);
+}

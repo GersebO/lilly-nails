@@ -4,6 +4,7 @@ import cookieParser from "cookie-parser";
 import hpp from "hpp";
 import config from "./utils/config";
 import { securityHeaders } from "./middlewares/securityHeaders";
+import { uploadsStatic } from "./middlewares/uploadsStatic";
 import { corsMiddleware } from "./middlewares/cors";
 import { generalLimiter } from "./middlewares/rateLimiter";
 import { requestLogger } from "./middlewares/requestLogger";
@@ -17,6 +18,8 @@ const app = express();
 app.set("trust proxy", config.trustProxy);
 
 app.use(securityHeaders);
+// Antes del límite general: una visita carga muchas fotos
+app.use("/uploads", uploadsStatic);
 app.use(corsMiddleware);
 app.use(generalLimiter);
 app.use(hpp());

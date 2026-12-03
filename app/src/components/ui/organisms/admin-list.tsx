@@ -8,6 +8,8 @@ export interface AdminListItem {
   detail: string
   meta?: string
   badge?: { label: string; variant: 'default' | 'soft' | 'success' | 'warning' }
+  /** Miniatura o, sin foto, un emoji. */
+  thumb?: { imageUrl?: string; emoji: string }
 }
 
 export interface AdminListProps {
@@ -62,13 +64,18 @@ export function AdminList({ title, items, emptyMessage, errorMessage, filters, a
         <ul className="space-y-3">
           {items.map((item) => (
             <li key={item.id}>
-              <button type="button" onClick={() => onSelect(item.id)} className="w-full rounded-2xl border border-border bg-card p-4 text-left outline-none hover:border-primary focus-visible:ring-3 focus-visible:ring-ring/40">
+              <button type="button" onClick={() => onSelect(item.id)} className="flex w-full gap-3 rounded-2xl border border-border bg-card p-4 text-left outline-none hover:border-primary focus-visible:ring-3 focus-visible:ring-ring/40">
+                {item.thumb && (
+                  <span aria-hidden className="flex size-16 shrink-0 items-center justify-center overflow-hidden rounded-xl bg-muted bg-cover bg-center text-2xl" style={item.thumb.imageUrl ? { backgroundImage: `url("${item.thumb.imageUrl}")` } : undefined}>{!item.thumb.imageUrl && item.thumb.emoji}</span>
+                )}
+                <span className="min-w-0 flex-1">
                 <span className="flex items-start justify-between gap-3">
                   <span className="min-w-0 font-semibold break-words text-foreground">{item.title}</span>
                   {item.badge && <Badge variant={item.badge.variant} className="shrink-0">{item.badge.label}</Badge>}
                 </span>
                 <span className="mt-1 block text-sm break-words text-muted-foreground">{item.detail}</span>
                 {item.meta && <span className="mt-1 block text-xs text-muted-foreground">{item.meta}</span>}
+                </span>
               </button>
             </li>
           ))}

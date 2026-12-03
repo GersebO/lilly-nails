@@ -44,3 +44,11 @@ export const Failed: Story = {
     await expect(args.onRetry).toHaveBeenCalled()
   },
 }
+
+/** Con miniaturas. */
+export const WithThumbs: Story = {
+  args: { title: 'Galería', filters: undefined, items: [{ id: 'g', title: 'French Floral', detail: 'Margaritas', thumb: { emoji: '🌸' } }] },
+  play: async ({ canvas }) => {
+    await expect(canvas.getByRole('button', { name: /French Floral/ })).toBeVisible()
+  },
+}

@@ -25,3 +25,11 @@ export const Playground: Story = {
 export const Mobile: Story = {
   decorators: [(Story) => <div style={{ width: 360 }}><Story /></div>],
 }
+
+/** Con foto de perfil. */
+export const WithPhoto: Story = {
+  args: { photoUrl: 'data:image/gif;base64,R0lGODlhAQABAIAAAP///wAAACwAAAAAAQABAAACAkQBADs=' },
+  play: async ({ canvas }) => {
+    await expect(canvas.getByRole('img', { name: /Foto de/ })).toBeVisible()
+  },
+}

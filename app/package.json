@@ -12,6 +12,7 @@
     "test:unit": "vitest run --project unit",
     "test:storybook": "vitest run --project storybook",
     "test:watch": "vitest",
+    "test:e2e": "node tests/e2e/mobile.mjs",
     "test:coverage": "vitest run --project unit --coverage",
     "storybook": "storybook dev -p 6006",
     "build-storybook": "storybook build"
@@ -26,6 +27,7 @@
     "jwt-decode": "^4.0.0",
     "lucide-react": "^1.87.0",
     "next": "16.5.0",
+    "radix-ui": "^1",
     "react": "19.3.1",
     "react-dom": "19.3.1",
     "tailwind-merge": "^3.7.3",

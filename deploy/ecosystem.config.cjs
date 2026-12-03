@@ -14,7 +14,7 @@ module.exports = {
     },
     {
       name: 'lilly-web',
-      cwd: path.join(root, 'app', '.next', 'standalone'),
+      cwd: path.join(root, 'build', 'web'), // lo arma deploy.sh
       script: 'server.js',
       env: { NODE_ENV: 'production', HOSTNAME: '127.0.0.1', PORT: '3030' },
       max_memory_restart: '500M',

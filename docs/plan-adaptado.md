@@ -61,7 +61,7 @@ proxy_set_header X-Real-IP       $remote_addr;
 proxy_set_header X-Forwarded-For $remote_addr;   # se sobrescribe, no se agrega
 ```
 
-La cabecera solo se acepta si la conexión viene del túnel local; desde la red local (`la subred local`) se ignora. `X-Forwarded-Proto` se condiciona igual, con un `map` propio sobre `$realip_remote_addr`. En Express, `TRUST_PROXY=1` y la API solo en `127.0.0.1`.
+La cabecera solo se acepta si la conexión viene del túnel local; desde la red local (la subred local) se ignora. `X-Forwarded-Proto` se condiciona igual, con un `map` propio sobre `$realip_remote_addr`. En Express, `TRUST_PROXY=1` y la API solo en `127.0.0.1`.
 
 **Prueba:** pedir a la API por la IP de la VM (`<IP-VM>`, con `Host: api-lilly.gormeno.com`) cambiando un `CF-Connecting-IP` falso: el contador del límite de envíos debe seguir bajando como un mismo visitante.
 

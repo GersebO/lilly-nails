@@ -26,6 +26,8 @@ Este proyecto sigue los estándares del equipo. Léelos antes de cambiar una cap
 ## Verificación
 - Raíz: `node scripts/check-standards.mjs` (0 errores).
 - API: `yarn --cwd api typecheck` · `yarn --cwd api test`.
+- API contra BD real: `TEST_DB=1 yarn --cwd api test`, con un PostgreSQL desechable, recién migrado y vacío, en `127.0.0.1:5436` (usuario y base `lilly_test`; clave en `api/tests/setup.ts`). Nunca contra la base de Lilly.
+- Datos iniciales: `yarn --cwd api db:seed` (idempotente).
 - Front: `yarn --cwd app typecheck` · `yarn --cwd app lint` · `yarn --cwd app test` · `yarn --cwd app build-storybook` (si tocaste ui).
 
 ## Mapa del proyecto
@@ -34,6 +36,10 @@ Este proyecto sigue los estándares del equipo. Léelos antes de cambiar una cap
 - Front: `app/` (puerto local/producción `127.0.0.1:3030`)
 - Migraciones: `api/migrations/` (gestionadas con `dbmate`)
 - Tareas (planes e informes): `docs/tareas/<ID>/`
+- Plan maestro y plan adaptado a la VM: `docs/implementation_plan.md` y `docs/plan-adaptado.md` (si difieren, manda el adaptado)
+- Base de datos propia: `docker-compose.yml` (proyecto `lilly`, PostgreSQL 18 en `127.0.0.1:5435`)
+- Scripts de la VM: `deploy/` (los que generan secretos o despliegan los ejecuta una persona)
+- La VM aloja otros proyectos: no tocar sus contenedores, procesos pm2, sitios Nginx ni bases
 - Módulos sensibles (requieren aprobación explícita para tocarlos):
   - `api/src/middlewares/auth.ts`, `api/src/services/auth.ts`, `api/src/routers/auth.ts`
   - `api/src/routers/bookingRequest.ts` (endpoint público + rate limit + honeypot)

@@ -39,6 +39,25 @@ export function errorHandler(
     return;
   }
 
+  // Cuerpo rechazado por express.json (mal formado o muy grande): es error del cliente.
+  // No se registra el error completo porque incluye el cuerpo, con datos personales.
+  const { type, status } = err as Error & { type?: unknown; status?: unknown };
+  if (typeof type === "string" && typeof status === "number" && status >= 400 && status < 500) {
+    logger.warn(
+      { type, statusCode: status, url: req.originalUrl, method: req.method },
+      "Cuerpo de la solicitud rechazado",
+    );
+    res.status(status).json({
+      success: false,
+      data: null,
+      error:
+        status === 413
+          ? "La solicitud es demasiado grande"
+          : "El formato de la solicitud no es válido",
+    });
+    return;
+  }
+
   logger.fatal(
     {
       err,

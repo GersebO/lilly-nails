@@ -1,6 +1,6 @@
 # Informe — LILLY-001B, 001C y 003A — Sitio público y publicación de prueba
 
-Estado final: PUBLICADA EN LA VM (local) · PENDIENTE el paso `sudo`, la ruta de la API y CA-8
+Estado final: PUBLICADA como prueba en `lilly.gormeno.com` y `api-lilly.gormeno.com` · LISTA PARA REVISIÓN
 Rama: `feature/LILLY-001BC-003A-sitio`
 Plan: `plan.md` (versión 1, 2026-12-03)
 
@@ -16,7 +16,7 @@ Plan: `plan.md` (versión 1, 2026-12-03)
 | CA-5 | ✅ | `seo.test.ts` |
 | CA-6 | ✅ | Respaldo programado y ejecutado (también con el entorno reducido de cron); recuperación probada en carpeta de prueba; `restore.sh --test` con cantidades iguales |
 | CA-7 | ✅ | `lilly-api` y `lilly-web` en línea; los demás contenedores y procesos sin cambios |
-| CA-8 | ⏳ | Se prueba después de `sudo bash deploy/setup-nginx.sh` |
+| CA-8 | ✅ | Ver "Comprobación pública" |
 
 ## Verificación
 | Comando | Resultado |
@@ -29,14 +29,22 @@ Plan: `plan.md` (versión 1, 2026-12-03)
 - **Ronda 1:** CAMBIOS REQUERIDOS: faltaban pruebas del envío como formulario y de los stores y el catálogo. Corregido; además se evita guardar dos veces con doble toque.
 - **Ronda 2:** sin cambios de código pendientes. El veredicto sigue en CAMBIOS REQUERIDOS solo hasta registrar CA-8.
 
+## Comprobación pública (después de los pasos del usuario)
+El usuario ejecutó `setup-nginx.sh` y `set-whatsapp.sh` y creó la ruta de la API.
+- CA-8 ✅: por la IP de la red local, tres pedidos con IP falsa distinta comparten contador (599, 598, 597); desde el túnel local, cada IP tiene el suyo. Probado con el límite general (GET); el de envíos usa la misma IP.
+- Sitio y API responden por HTTPS; CORS permite `https://lilly.gormeno.com`; `/health` responde 404 desde fuera.
+- El sitio carga servicios, galería y configuración desde la API, sin errores en el navegador.
+- El número de ejemplo ya no está en la base ni en el respaldo del front.
+- No se envió ninguna solicitud real: el guardado en la base publicada falta probarlo desde un teléfono.
+- El DNS local de la VM aún no resolvía la API; se probó con la dirección que entrega `1.1.1.1`.
+
+El revisor condicionó la aprobación a registrar CA-8; no volvió a ver este registro.
+
 ## Pasos manuales pendientes
-1. `sudo bash deploy/setup-nginx.sh`. Mientras tanto, `lilly.gormeno.com` muestra la redirección de otro proyecto.
-2. Cloudflare: ruta `api-lilly.gormeno.com` → HTTP → `127.0.0.1:80`.
-3. `bash deploy/set-whatsapp.sh` con el número de prueba (hoy es el de ejemplo). **No se ejecutó nunca**: solo tiene prueba unitaria del cambio en la base.
-4. `bash deploy/export-backup.sh` y sacar la primera copia (no probado: pide una clave).
-5. Probar en iPhone y en el navegador de Instagram.
-6. Borrar `app/public/vercel.svg` (logo de plantilla).
-7. Push, PR y merge.
+1. Probar desde un teléfono (iPhone e Instagram) enviando una solicitud, y confirmar el número de destino.
+2. `bash deploy/export-backup.sh` y sacar la primera copia (no probado: pide una clave).
+3. Borrar `app/public/vercel.svg` (logo de plantilla).
+4. Push, PR y merge.
 
 ## Menores abiertos (antes de la entrega)
 - `deploy.sh` compila sobre la carpeta desde la que corre el sitio: si la compilación falla, el sitio puede quedar caído.

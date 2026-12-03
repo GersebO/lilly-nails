@@ -1,0 +1,25 @@
+# PostgreSQL propio de lilly.nails.05, solo accesible desde este equipo.
+# Uso: docker compose --env-file api/.env up -d --wait
+name: lilly
+
+services:
+  db:
+    image: postgres:18-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: ${DB_USER:?falta DB_USER en api/.env}
+      POSTGRES_PASSWORD: ${DB_PASSWORD:?falta DB_PASSWORD en api/.env}
+      POSTGRES_DB: ${DB_NAME:?falta DB_NAME en api/.env}
+      TZ: America/Santiago
+    ports:
+      - "127.0.0.1:${DB_PORT:-5435}:5432"
+    volumes:
+      - dbdata:/var/lib/postgresql
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -h 127.0.0.1 -U $$POSTGRES_USER -d $$POSTGRES_DB"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+
+volumes:
+  dbdata:

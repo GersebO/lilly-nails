@@ -34,6 +34,10 @@ Este proyecto sigue los estándares del equipo. Léelos antes de cambiar una cap
 - Front: `app/` (puerto local/producción `127.0.0.1:3030`)
 - Migraciones: `api/migrations/` (gestionadas con `dbmate`)
 - Tareas (planes e informes): `docs/tareas/<ID>/`
+- Plan maestro y plan adaptado a la VM: `docs/implementation_plan.md` y `docs/plan-adaptado.md` (si difieren, manda el adaptado)
+- Base de datos propia: `docker-compose.yml` (proyecto `lilly`, PostgreSQL 18 en `127.0.0.1:5435`)
+- Scripts de la VM: `deploy/` (los que generan secretos o despliegan los ejecuta una persona)
+- La VM aloja otros proyectos: no tocar sus contenedores, procesos pm2, sitios Nginx ni bases
 - Módulos sensibles (requieren aprobación explícita para tocarlos):
   - `api/src/middlewares/auth.ts`, `api/src/services/auth.ts`, `api/src/routers/auth.ts`
   - `api/src/routers/bookingRequest.ts` (endpoint público + rate limit + honeypot)

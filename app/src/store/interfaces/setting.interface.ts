@@ -29,3 +29,17 @@ export interface IPublicSettings {
   hero: IHeroSetting
   about: IAboutSetting
 }
+
+// Sincronizar con: api/src/schemas/setting.ts (claves editables desde el panel)
+export type EditableSettingKey = 'whatsappPhone' | 'instagramUser' | 'availability' | 'hero' | 'about'
+
+export type ISettingUpsertPayload = { [K in EditableSettingKey]: { key: K; value: IPublicSettings[K] } }[EditableSettingKey]
+
+export interface ISetting {
+  id: string
+  key: string
+  value: unknown
+  isPublic: boolean
+  createdAt: string
+  updatedAt: string | null
+}

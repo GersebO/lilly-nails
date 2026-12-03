@@ -14,3 +14,8 @@ export interface IService {
   createdAt: string
   updatedAt: string | null
 }
+
+// Sincronizar con: api/src/schemas/service.ts
+export type IServiceUpsertPayload = Pick<IService, 'name' | 'description' | 'features' | 'priceClp' | 'priceType' | 'priceUnit' | 'icon' | 'featured' | 'active' | 'sortOrder'> & {
+  id?: string
+}

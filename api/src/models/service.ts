@@ -27,3 +27,7 @@ export function upsert(data: UpsertServiceInput): Promise<Service> {
     data.sortOrder,
   ]);
 }
+
+export function remove(id: string): Promise<Service[]> {
+  return dbQuery<Service[]>(queries.remove, [id]);
+}

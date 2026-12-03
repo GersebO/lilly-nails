@@ -7,7 +7,12 @@ import { GalleryTile, galleryGradients, type GalleryTileProps } from '@/componen
 import { SectionHeading } from '@/components/ui/molecules/section-heading'
 import { cn } from '@/lib/utils'
 
-export type GalleryWork = Omit<GalleryTileProps, 'onOpen'> & { key: string; description: string }
+export type GalleryWork = Omit<GalleryTileProps, 'onOpen'> & {
+  key: string
+  description: string
+  /** Foto grande para el detalle. */
+  fullImageUrl?: string
+}
 
 export interface GallerySectionProps {
   /** Trabajos publicados. */
@@ -38,9 +43,9 @@ export function GallerySection({ works, instagramUrl, handle, onRequestStyle }: 
       <Dialog open={selected !== null} onOpenChange={(open) => !open && setSelected(null)}>
         {selected && (
           <DialogContent className="text-center">
-            <div className={cn('relative mb-4 flex h-44 items-center justify-center overflow-hidden rounded-2xl bg-gradient-to-tr text-5xl', galleryGradients[selected.gradientKey] ?? galleryGradients.blush)}>
+            <div className={cn('relative mb-4 flex h-44 items-center justify-center overflow-hidden rounded-2xl bg-gradient-to-tr text-5xl', selected.imageUrl && 'h-80', galleryGradients[selected.gradientKey] ?? galleryGradients.blush)}>
               {/* eslint-disable-next-line @next/next/no-img-element */}
-              {selected.imageUrl ? <img src={selected.imageUrl} alt={selected.title} className="size-full object-cover" /> : <span aria-hidden>{selected.emoji}</span>}
+              {selected.imageUrl ? <img src={selected.fullImageUrl ?? selected.imageUrl} alt={selected.title} className="size-full object-contain" /> : <span aria-hidden>{selected.emoji}</span>}
             </div>
             <DialogTitle>{selected.title}</DialogTitle>
             <DialogDescription className="mt-2 mb-5">{selected.description}</DialogDescription>

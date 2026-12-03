@@ -3,6 +3,7 @@ import config from "./utils/config";
 import logger from "./utils/logger";
 import pool, { testConnection } from "./utils/database";
 import app from "./app";
+import * as AuthService from "./services/auth";
 
 async function startServer(): Promise<void> {
   await testConnection();
@@ -18,6 +19,12 @@ async function startServer(): Promise<void> {
       `${config.apiName} iniciado correctamente`,
     );
   });
+
+  // Limpieza de tokens vencidos al arrancar y una vez al día
+  const cleanup = () =>
+    AuthService.cleanupExpiredTokens().catch((err) => logger.error({ err }, "Falló la limpieza de tokens"));
+  void cleanup();
+  setInterval(cleanup, 24 * 60 * 60 * 1000).unref();
 
   const shutdown = async (signal: string) => {
     logger.info(`Señal ${signal} recibida. Cerrando servidor...`);

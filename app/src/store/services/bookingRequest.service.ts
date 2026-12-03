@@ -1,6 +1,6 @@
 import { api } from '@/utils/api'
 import type { IDataResponse } from '@/store/interfaces/response.interface'
-import type { IBookingCreatePayload } from '@/store/interfaces/bookingRequest.interface'
+import type { IBookingCreatePayload, IBookingRequest, IBookingUpsertPayload } from '@/store/interfaces/bookingRequest.interface'
 
 export const bookingRequestService = {
   // La página navega a WhatsApp justo después: keepalive deja que el envío termine, y el
@@ -13,4 +13,7 @@ export const bookingRequestService = {
       withCredentials: false,
       timeout: 8000,
     }),
+  getAll: () => api.get<IDataResponse<IBookingRequest[]>>('/bookings/getAll'),
+  upsert: (payload: IBookingUpsertPayload) => api.post<IDataResponse<IBookingRequest>>('/bookings/upsert', payload),
+  remove: (id: string) => api.delete<IDataResponse<IBookingRequest[]>>(`/bookings/remove/${id}`),
 }

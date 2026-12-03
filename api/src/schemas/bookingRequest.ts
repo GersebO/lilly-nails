@@ -26,3 +26,20 @@ export const createPublicBookingSchema = z.object({
 });
 
 export type CreatePublicBookingInput = z.infer<typeof createPublicBookingSchema>;
+
+const status = z.enum(["nueva", "confirmada", "realizada", "cancelada"], {
+  errorMap: () => ({ message: "Estado no válido" }),
+});
+
+export const bookingFilterSchema = z.object({ status });
+
+/** Desde el panel solo cambian estado, hora confirmada y nota. */
+export const upsertBookingSchema = z.object({
+  id: z.string().uuid("Identificador no válido"),
+  status,
+  confirmedAt: z.string().datetime({ offset: true, message: "Fecha no válida" }).nullish(),
+  internalNote: optionalText(1000, "La nota admite hasta 1000 caracteres").nullable(),
+});
+
+export type BookingFilterInput = z.infer<typeof bookingFilterSchema>;
+export type UpsertBookingInput = z.infer<typeof upsertBookingSchema>;

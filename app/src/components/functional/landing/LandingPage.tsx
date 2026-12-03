@@ -11,7 +11,7 @@ import { PublicNavbar } from '@/components/ui/organisms/public-navbar'
 import { ServicesSection } from '@/components/ui/organisms/services-section'
 import { PublicLandingLayout } from '@/components/ui/templates/public-landing-layout'
 import { usePublicCatalog } from '@/store/hooks/usePublicCatalog.hook'
-import { config } from '@/utils/config'
+import { photoUrl } from '@/utils/photo'
 import { priceLabels } from '@/utils/price'
 import { BookingForm } from './BookingForm'
 
@@ -55,13 +55,14 @@ export function LandingPage() {
           description: work.description,
           emoji: work.emoji,
           gradientKey: work.gradientKey,
-          imageUrl: work.thumbPath ? `${config.assetsUrl}${work.thumbPath}` : undefined,
+          imageUrl: photoUrl(work.thumbPath),
+          fullImageUrl: photoUrl(work.imagePath),
         }))}
         instagramUrl={instagramUrl}
         handle={handle}
         onRequestStyle={(style) => setBooking({ style })}
       />
-      <AboutSection content={about} ownerName={hero.ownerName} location={hero.location} />
+      <AboutSection content={about} ownerName={hero.ownerName} location={hero.location} photoUrl={photoUrl(settings.profileImagePath)} />
       <ContactSection location={hero.location} instagramUrl={instagramUrl} handle={handle}>
         <BookingForm idPrefix="contact" services={services} whatsappPhone={whatsappPhone} />
       </ContactSection>

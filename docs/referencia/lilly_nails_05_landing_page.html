@@ -1,0 +1,768 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>lilly.nails.05 | Uñas & Manicura en San Joaquín</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Playfair Display + Poppins + Sacramento -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Poppins:wght@300;400;500;600&family=Sacramento&display=swap" rel="stylesheet">
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'rose-blush': '#FFF0F5',
+                        'rose-soft': '#FDE2E8',
+                        'rose-accent': '#F48FB1',
+                        'rose-deep': '#EC407A',
+                        'pastel-lavender': '#EDE7F6',
+                        'pastel-gold': '#DFB76C',
+                        'pastel-sage': '#E8F5E9',
+                        'dark-plum': '#382229'
+                    },
+                    fontFamily: {
+                        'playfair': ['"Playfair Display"', 'serif'],
+                        'poppins': ['"Poppins"', 'sans-serif'],
+                        'script': ['"Sacramento"', 'cursive'],
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(135deg, #FFF9FA 0%, #FFF0F5 50%, #FAF5FF 100%);
+            color: #382229;
+        }
+        .soft-shadow {
+            box-shadow: 0 10px 30px -5px rgba(244, 143, 177, 0.2);
+        }
+        .glow-hover:hover {
+            box-shadow: 0 12px 28px -4px rgba(236, 64, 122, 0.28);
+            transform: translateY(-2px);
+        }
+        .frosted-glass {
+            background: rgba(255, 255, 255, 0.85);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+        }
+    </style>
+</head>
+<body class="min-h-screen text-slate-800 antialiased selection:bg-rose-soft selection:text-rose-deep">
+
+    <!-- Navbar -->
+    <nav class="sticky top-0 z-40 frosted-glass border-b border-rose-100 transition-all duration-300">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
+            <!-- Brand -->
+            <a href="#" class="flex items-center gap-3 group">
+                <div class="w-11 h-11 rounded-full bg-gradient-to-tr from-rose-deep to-rose-accent p-0.5 shadow-sm group-hover:scale-105 transition-transform duration-300">
+                    <div class="w-full h-full rounded-full bg-white flex items-center justify-center text-rose-deep font-semibold text-lg">
+                        ✨
+                    </div>
+                </div>
+                <div>
+                    <span class="font-playfair text-xl sm:text-2xl font-bold tracking-tight text-dark-plum block leading-tight">lilly.nails.05</span>
+                    <span class="text-xs text-rose-accent font-medium tracking-widest uppercase block">San Joaquín • Manicura</span>
+                </div>
+            </a>
+
+            <!-- Navigation Links (Desktop) -->
+            <div class="hidden md:flex items-center space-x-8 text-sm font-medium text-dark-plum/80">
+                <a href="#inicio" class="hover:text-rose-deep transition">Inicio</a>
+                <a href="#servicios" class="hover:text-rose-deep transition">Servicios</a>
+                <a href="#galeria" class="hover:text-rose-deep transition">Galería</a>
+                <a href="#sobre-mi" class="hover:text-rose-deep transition">Sobre Ayline</a>
+                <a href="#contacto" class="hover:text-rose-deep transition">Ubicación</a>
+            </div>
+
+            <!-- CTA Buttons -->
+            <div class="flex items-center gap-3">
+                <a href="https://instagram.com/lilly.nails.05" target="_blank" rel="noopener noreferrer" 
+                   class="w-10 h-10 rounded-full bg-rose-50 text-rose-deep flex items-center justify-center hover:bg-rose-accent hover:text-white transition duration-300"
+                   title="Instagram @lilly.nails.05">
+                    <i class="fab fa-instagram text-lg"></i>
+                </a>
+
+                <button onclick="openBookingModal()" 
+                        class="hidden sm:inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-gradient-to-r from-rose-deep to-rose-accent text-white font-medium text-sm shadow-md hover:opacity-95 transition glow-hover">
+                    <i class="fab fa-whatsapp text-base"></i>
+                    <span>Agendar Cita</span>
+                </button>
+
+                <!-- Mobile Menu Button -->
+                <button id="mobileMenuBtn" class="md:hidden text-2xl text-dark-plum p-1.5 focus:outline-none" aria-label="Menú">
+                    <i class="fas fa-bars"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- Mobile Drawer -->
+        <div id="mobileMenu" class="hidden md:hidden bg-white/95 border-b border-rose-100 px-6 py-4 space-y-3 font-medium text-slate-700">
+            <a href="#inicio" onclick="toggleMenu()" class="block py-1 hover:text-rose-deep">Inicio</a>
+            <a href="#servicios" onclick="toggleMenu()" class="block py-1 hover:text-rose-deep">Servicios</a>
+            <a href="#galeria" onclick="toggleMenu()" class="block py-1 hover:text-rose-deep">Galería</a>
+            <a href="#sobre-mi" onclick="toggleMenu()" class="block py-1 hover:text-rose-deep">Sobre Ayline</a>
+            <a href="#contacto" onclick="toggleMenu()" class="block py-1 hover:text-rose-deep">Contacto & Ubicación</a>
+            <button onclick="toggleMenu(); openBookingModal();" class="w-full mt-2 py-2.5 rounded-xl bg-rose-deep text-white flex items-center justify-center gap-2">
+                <i class="fab fa-whatsapp"></i> Agendar Turno
+            </button>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <header id="inicio" class="relative overflow-hidden pt-8 pb-16 lg:py-24">
+        <!-- Floating decorative pastel bubbles -->
+        <div class="absolute -top-12 -right-12 w-64 h-64 bg-pink-200/40 rounded-full blur-3xl pointer-events-none"></div>
+        <div class="absolute top-1/2 -left-20 w-80 h-80 bg-purple-200/35 rounded-full blur-3xl pointer-events-none"></div>
+
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="grid lg:grid-cols-12 gap-12 items-center">
+                
+                <div class="lg:col-span-7 text-center lg:text-left space-y-6">
+                    <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/80 border border-rose-200/80 text-rose-deep text-xs font-semibold tracking-wide uppercase shadow-sm">
+                        <span>✨ Emprendimiento guiado por Dios</span>
+                        <span class="w-1.5 h-1.5 rounded-full bg-rose-accent"></span>
+                        <span>San Joaquín</span>
+                    </div>
+
+                    <h1 class="text-4xl sm:text-5xl lg:text-6xl font-bold font-playfair text-dark-plum leading-tight">
+                        Uñas hermosas con <br>
+                        <span class="italic font-script text-5xl sm:text-6xl lg:text-7xl text-rose-deep block -mt-1 sm:-mt-2">amor y dedicación</span>
+                    </h1>
+
+                    <p class="text-slate-600 text-base sm:text-lg max-w-xl mx-auto lg:mx-0 font-light leading-relaxed">
+                        Bienvenida a <strong class="text-slate-800 font-semibold">lilly.nails.05</strong>. Dale a tus manos el cuidado y estilo que merecen con técnicas profesionales de esmaltado permanente, softgel y diseños personalizados que te harán brillar.
+                    </p>
+
+                    <div class="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4 pt-2">
+                        <button onclick="openBookingModal()" 
+                                class="w-full sm:w-auto px-8 py-3.5 rounded-full bg-gradient-to-r from-rose-deep via-rose-accent to-pink-400 text-white font-medium text-base shadow-lg glow-hover flex items-center justify-center gap-3 transition">
+                            <i class="fab fa-whatsapp text-lg"></i>
+                            <span>Pedir mi Cita</span>
+                        </button>
+                        <a href="#servicios" 
+                           class="w-full sm:w-auto px-8 py-3.5 rounded-full bg-white text-dark-plum border border-rose-200 font-medium text-base hover:bg-rose-50 transition text-center shadow-sm">
+                            Ver Servicios & Precios
+                        </a>
+                    </div>
+
+                    <!-- Trust indicators -->
+                    <div class="pt-6 border-t border-rose-100 flex flex-wrap items-center justify-center lg:justify-start gap-6 text-xs text-slate-500">
+                        <span class="flex items-center gap-1.5"><i class="fas fa-check-circle text-rose-accent"></i> Productos de alta calidad</span>
+                        <span class="flex items-center gap-1.5"><i class="fas fa-check-circle text-rose-accent"></i> Esterilización rigurosa</span>
+                        <span class="flex items-center gap-1.5"><i class="fas fa-check-circle text-rose-accent"></i> Atención personalizada</span>
+                    </div>
+                </div>
+
+                <!-- Hero Visual Showcase -->
+                <div class="lg:col-span-5 relative">
+                    <div class="relative mx-auto max-w-sm sm:max-w-md">
+                        <!-- Floral frame backdrop -->
+                        <div class="absolute -inset-4 bg-gradient-to-tr from-pink-200 via-rose-100 to-purple-100 rounded-3xl rotate-2 filter blur-sm"></div>
+                        
+                        <div class="relative bg-white rounded-3xl p-4 sm:p-5 shadow-xl border border-rose-100">
+                            <!-- Card Header Profile style -->
+                            <div class="flex items-center gap-3.5 pb-4 border-b border-rose-50">
+                                <div class="w-12 h-12 rounded-full ring-2 ring-rose-accent/40 bg-rose-100 flex items-center justify-center text-xl overflow-hidden shadow-inner">
+                                    👩‍🎨
+                                </div>
+                                <div>
+                                    <h2 class="font-semibold text-dark-plum text-sm">Ayline ✨💕</h2>
+                                    <p class="text-xs text-rose-deep font-medium">@lilly.nails.05</p>
+                                </div>
+                                <span class="ml-auto px-2.5 py-1 rounded-full text-[11px] font-medium bg-rose-50 text-rose-deep">
+                                    Disponible
+                                </span>
+                            </div>
+
+                            <!-- Showcase Nail Art Preview SVG/Card -->
+                            <div class="mt-4 rounded-2xl overflow-hidden bg-rose-50/60 p-4 border border-rose-100/60 text-center relative group">
+                                <div class="h-60 rounded-xl bg-gradient-to-br from-pink-100 via-rose-50 to-purple-50 flex flex-col items-center justify-center p-6 text-center border border-white">
+                                    <div class="w-16 h-16 rounded-full bg-white shadow-md flex items-center justify-center text-3xl mb-3 transform group-hover:scale-110 transition duration-300">
+                                        💅
+                                    </div>
+                                    <h3 class="font-playfair font-semibold text-dark-plum text-lg">French Color & Soft Gel</h3>
+                                    <p class="text-xs text-slate-500 mt-1 max-w-[200px]">Diseños sutiles con flores primaverales y destellos glitter</p>
+                                    <span class="mt-3 inline-block bg-white/90 text-rose-deep text-[11px] font-semibold px-3 py-1 rounded-full shadow-sm">
+                                        Tendencia 2026
+                                    </span>
+                                </div>
+                            </div>
+
+                            <!-- Fast action bar -->
+                            <div class="mt-4 pt-2 flex items-center justify-between text-xs text-slate-600 px-1">
+                                <span>📍 San Joaquín, RM</span>
+                                <span class="font-semibold text-rose-deep flex items-center gap-1">
+                                    <i class="fas fa-heart text-rose-accent"></i> Clientes felices
+                                </span>
+                            </div>
+                        </div>
+
+                        <!-- Floating Badge -->
+                        <div class="absolute -bottom-4 -left-4 bg-white/95 backdrop-blur-md px-4 py-2.5 rounded-2xl shadow-lg border border-rose-100 flex items-center gap-3">
+                            <span class="text-2xl">💖</span>
+                            <div class="text-left">
+                                <p class="text-[11px] text-slate-500 font-medium">Manicura en tendencia</p>
+                                <p class="text-xs font-bold text-dark-plum">Softgel & Esmaltado</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </header>
+
+    <!-- Services Section -->
+    <section id="servicios" class="py-16 bg-white/60 relative">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-2xl mx-auto mb-14">
+                <span class="text-rose-deep text-xs font-semibold uppercase tracking-widest bg-rose-soft/60 px-3.5 py-1 rounded-full">Nuestros Servicios</span>
+                <h2 class="text-3xl sm:text-4xl font-bold font-playfair text-dark-plum mt-3">Lo que tus manos necesitan</h2>
+                <p class="text-slate-600 text-sm sm:text-base mt-2">Técnicas modernas y productos profesionales para mantener tus uñas impecables, resistentes y a la moda.</p>
+            </div>
+
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6 lg:gap-8">
+                
+                <!-- Service 1 -->
+                <div class="bg-white rounded-3xl p-6 sm:p-7 soft-shadow border border-rose-100/80 hover:border-rose-200 transition duration-300 flex flex-col justify-between group">
+                    <div>
+                        <div class="w-14 h-14 rounded-2xl bg-pink-50 text-rose-deep flex items-center justify-center text-2xl mb-5 group-hover:scale-110 group-hover:bg-rose-deep group-hover:text-white transition duration-300">
+                            <i class="fas fa-paint-brush"></i>
+                        </div>
+                        <h3 class="text-xl font-semibold font-playfair text-dark-plum mb-2">Esmaltado Permanente</h3>
+                        <p class="text-slate-600 text-sm leading-relaxed mb-4">
+                            Color duradero e impecable por más de 15 a 21 días. Incluye preparación completa de la cutícula, limado y finalización con brillo espejo o efecto matte.
+                        </p>
+                        <ul class="text-xs text-slate-500 space-x-2 space-y-1.5 mb-6">
+                            <li><i class="fas fa-sparkles text-rose-accent mr-1.5"></i>Secado en lámpara LED/UV</li>
+                            <li><i class="fas fa-sparkles text-rose-accent mr-1.5"></i>Hidratación con aceites esenciales</li>
+                        </ul>
+                    </div>
+                    <div class="pt-4 border-t border-rose-50 flex items-center justify-between">
+                        <div>
+                            <span class="text-xs text-slate-400 block">Desde</span>
+                            <span class="text-lg font-bold text-rose-deep">$12.000</span>
+                        </div>
+                        <button onclick="selectService('Esmaltado Permanente')" class="text-xs font-semibold px-4 py-2 rounded-full bg-rose-50 text-rose-deep hover:bg-rose-deep hover:text-white transition">
+                            Elegir servicio
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Service 2 -->
+                <div class="bg-white rounded-3xl p-6 sm:p-7 soft-shadow border border-rose-200 relative overflow-hidden flex flex-col justify-between group">
+                    <span class="absolute top-4 right-4 bg-gradient-to-r from-rose-deep to-rose-accent text-white text-[10px] uppercase font-bold tracking-wider px-2.5 py-1 rounded-full shadow-sm">
+                        Más pedido ⭐
+                    </span>
+                    <div>
+                        <div class="w-14 h-14 rounded-2xl bg-rose-100 text-rose-deep flex items-center justify-center text-2xl mb-5 group-hover:scale-110 group-hover:bg-rose-deep group-hover:text-white transition duration-300">
+                            <i class="fas fa-gem"></i>
+                        </div>
+                        <h3 class="text-xl font-semibold font-playfair text-dark-plum mb-2">Softgel Tips Completos</h3>
+                        <p class="text-slate-600 text-sm leading-relaxed mb-4">
+                            Extensión moderna de gel ligero y ultra resistente. Brinda un aspecto fino, natural y no daña tu uña base. Perfectas para un largo soñado inmediato.
+                        </p>
+                        <ul class="text-xs text-slate-500 space-x-2 space-y-1.5 mb-6">
+                            <li><i class="fas fa-sparkles text-rose-accent mr-1.5"></i>Largo y forma a elección</li>
+                            <li><i class="fas fa-sparkles text-rose-accent mr-1.5"></i>Incluye esmaltado liso</li>
+                        </ul>
+                    </div>
+                    <div class="pt-4 border-t border-rose-50 flex items-center justify-between">
+                        <div>
+                            <span class="text-xs text-slate-400 block">Desde</span>
+                            <span class="text-lg font-bold text-rose-deep">$18.000</span>
+                        </div>
+                        <button onclick="selectService('Softgel')" class="text-xs font-semibold px-4 py-2 rounded-full bg-rose-deep text-white hover:opacity-90 transition">
+                            Elegir servicio
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Service 3 -->
+                <div class="bg-white rounded-3xl p-6 sm:p-7 soft-shadow border border-rose-100/80 hover:border-rose-200 transition duration-300 flex flex-col justify-between group">
+                    <div>
+                        <div class="w-14 h-14 rounded-2xl bg-purple-50 text-purple-600 flex items-center justify-center text-2xl mb-5 group-hover:scale-110 group-hover:bg-rose-deep group-hover:text-white transition duration-300">
+                            <i class="fas fa-shield-alt"></i>
+                        </div>
+                        <h3 class="text-xl font-semibold font-playfair text-dark-plum mb-2">Polygel & Kapping</h3>
+                        <p class="text-slate-600 text-sm leading-relaxed mb-4">
+                            La combinación perfecta entre acrílico y gel. Ideal para uñas débiles o quebradizas que buscan máxima resistencia sin perder ligereza.
+                        </p>
+                        <ul class="text-xs text-slate-500 space-x-2 space-y-1.5 mb-6">
+                            <li><i class="fas fa-sparkles text-rose-accent mr-1.5"></i>Fuerza y durabilidad superior</li>
+                            <li><i class="fas fa-sparkles text-rose-accent mr-1.5"></i>Estructuración perfecta</li>
+                        </ul>
+                    </div>
+                    <div class="pt-4 border-t border-rose-50 flex items-center justify-between">
+                        <div>
+                            <span class="text-xs text-slate-400 block">Desde</span>
+                            <span class="text-lg font-bold text-rose-deep">$20.000</span>
+                        </div>
+                        <button onclick="selectService('Polygel & Kapping')" class="text-xs font-semibold px-4 py-2 rounded-full bg-rose-50 text-rose-deep hover:bg-rose-deep hover:text-white transition">
+                            Elegir servicio
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Service 4 -->
+                <div class="bg-white rounded-3xl p-6 sm:p-7 soft-shadow border border-rose-100/80 hover:border-rose-200 transition duration-300 flex flex-col justify-between group">
+                    <div>
+                        <div class="w-14 h-14 rounded-2xl bg-rose-50 text-rose-deep flex items-center justify-center text-2xl mb-5 group-hover:scale-110 group-hover:bg-rose-deep group-hover:text-white transition duration-300">
+                            <i class="fas fa-hand-sparkles"></i>
+                        </div>
+                        <h3 class="text-xl font-semibold font-playfair text-dark-plum mb-2">Manicura Rusa / Combinada</h3>
+                        <p class="text-slate-600 text-sm leading-relaxed mb-4">
+                            Limpieza profunda con torno y tijera de precisión. Permite que el esmalte se aplique bajo la cutícula para que el crecimiento tarde más en notarse.
+                        </p>
+                    </div>
+                    <div class="pt-4 border-t border-rose-50 flex items-center justify-between">
+                        <div>
+                            <span class="text-xs text-slate-400 block">Desde</span>
+                            <span class="text-lg font-bold text-rose-deep">$10.000</span>
+                        </div>
+                        <button onclick="selectService('Manicura Rusa')" class="text-xs font-semibold px-4 py-2 rounded-full bg-rose-50 text-rose-deep hover:bg-rose-deep hover:text-white transition">
+                            Elegir servicio
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Service 5 -->
+                <div class="bg-white rounded-3xl p-6 sm:p-7 soft-shadow border border-rose-100/80 hover:border-rose-200 transition duration-300 flex flex-col justify-between group">
+                    <div>
+                        <div class="w-14 h-14 rounded-2xl bg-amber-50 text-amber-600 flex items-center justify-center text-2xl mb-5 group-hover:scale-110 group-hover:bg-rose-deep group-hover:text-white transition duration-300">
+                            <i class="fas fa-palette"></i>
+                        </div>
+                        <h3 class="text-xl font-semibold font-playfair text-dark-plum mb-2">Nail Art a Mano Alzada</h3>
+                        <p class="text-slate-600 text-sm leading-relaxed mb-4">
+                            Flores delicadas, efecto mariposa, francesas de colores pastel, piedras, efecto cromo y glitter. Hacemos realidad la inspiración que traigas de Pinterest.
+                        </p>
+                    </div>
+                    <div class="pt-4 border-t border-rose-50 flex items-center justify-between">
+                        <div>
+                            <span class="text-xs text-slate-400 block">Por uña</span>
+                            <span class="text-lg font-bold text-rose-deep">Desde $1.000</span>
+                        </div>
+                        <button onclick="selectService('Nail Art')" class="text-xs font-semibold px-4 py-2 rounded-full bg-rose-50 text-rose-deep hover:bg-rose-deep hover:text-white transition">
+                            Elegir servicio
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Service 6 -->
+                <div class="bg-white rounded-3xl p-6 sm:p-7 soft-shadow border border-rose-100/80 hover:border-rose-200 transition duration-300 flex flex-col justify-between group">
+                    <div>
+                        <div class="w-14 h-14 rounded-2xl bg-pink-50 text-rose-accent flex items-center justify-center text-2xl mb-5 group-hover:scale-110 group-hover:bg-rose-deep group-hover:text-white transition duration-300">
+                            <i class="fas fa-heart"></i>
+                        </div>
+                        <h3 class="text-xl font-semibold font-playfair text-dark-plum mb-2">Retiro Cuidadoso & Spa</h3>
+                        <p class="text-slate-600 text-sm leading-relaxed mb-4">
+                            Retiro profesional y seguro sin debilitar tu uña natural. Incluye tratamiento nutritivo, fortalecedor de queratina y suave masaje relajante.
+                        </p>
+                    </div>
+                    <div class="pt-4 border-t border-rose-50 flex items-center justify-between">
+                        <div>
+                            <span class="text-xs text-slate-400 block">Precio</span>
+                            <span class="text-lg font-bold text-rose-deep">$5.000</span>
+                        </div>
+                        <button onclick="selectService('Retiro & Tratamiento')" class="text-xs font-semibold px-4 py-2 rounded-full bg-rose-50 text-rose-deep hover:bg-rose-deep hover:text-white transition">
+                            Elegir servicio
+                        </button>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Gallery / Portfolio Section -->
+    <section id="galeria" class="py-16">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col md:flex-row md:items-end justify-between mb-10">
+                <div>
+                    <span class="text-rose-deep text-xs font-semibold uppercase tracking-widest bg-rose-soft/60 px-3.5 py-1 rounded-full">Inspiración Real</span>
+                    <h2 class="text-3xl sm:text-4xl font-bold font-playfair text-dark-plum mt-3">Galería de Trabajos</h2>
+                    <p class="text-slate-600 text-sm sm:text-base mt-1">Diseños hechos con delicadeza en el estudio de San Joaquín.</p>
+                </div>
+                <div class="mt-4 md:mt-0">
+                    <a href="https://instagram.com/lilly.nails.05" target="_blank" class="inline-flex items-center gap-2 text-rose-deep font-semibold text-sm hover:underline">
+                        <span>Ver más en Instagram @lilly.nails.05</span>
+                        <i class="fas fa-arrow-right text-xs"></i>
+                    </a>
+                </div>
+            </div>
+
+            <!-- Gallery Grid with Aesthetic pastel cards -->
+            <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4 sm:gap-6">
+                
+                <!-- Item 1: Frenchie pastel con flor -->
+                <div class="group relative rounded-2xl overflow-hidden bg-rose-100 aspect-square shadow-sm cursor-pointer" onclick="openPhotoModal('Francesita Pastel & Flor', 'Softgel almendrado con punta en tono menta/turquesa y detalles de margaritas a mano alzada.')">
+                    <div class="w-full h-full bg-gradient-to-br from-pink-100 via-rose-50 to-teal-50 p-4 flex flex-col justify-center items-center text-center transition duration-500 group-hover:scale-105">
+                        <span class="text-4xl mb-2">🌸</span>
+                        <p class="font-playfair text-dark-plum font-semibold text-sm sm:text-base">French Floral</p>
+                        <span class="text-[11px] text-slate-500">Margaritas & Menta</span>
+                    </div>
+                    <div class="absolute inset-0 bg-dark-plum/60 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center p-3 text-white text-center">
+                        <span class="text-xs font-medium">Ver detalle 🔍</span>
+                    </div>
+                </div>
+
+                <!-- Item 2: Glitter Baby Boomer -->
+                <div class="group relative rounded-2xl overflow-hidden bg-rose-100 aspect-square shadow-sm cursor-pointer" onclick="openPhotoModal('Glitter Shimmer', 'Esmaltado permanente nude con lluvia de glitter fino plateado y destellos.')">
+                    <div class="w-full h-full bg-gradient-to-tr from-rose-100 via-purple-50 to-pink-50 p-4 flex flex-col justify-center items-center text-center transition duration-500 group-hover:scale-105">
+                        <span class="text-4xl mb-2">✨</span>
+                        <p class="font-playfair text-dark-plum font-semibold text-sm sm:text-base">Glitter Elegante</p>
+                        <span class="text-[11px] text-slate-500">Destellos sutiles</span>
+                    </div>
+                    <div class="absolute inset-0 bg-dark-plum/60 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center p-3 text-white text-center">
+                        <span class="text-xs font-medium">Ver detalle 🔍</span>
+                    </div>
+                </div>
+
+                <!-- Item 3: Rosa Fucsia French -->
+                <div class="group relative rounded-2xl overflow-hidden bg-rose-100 aspect-square shadow-sm cursor-pointer" onclick="openPhotoModal('French Pink Vibrante', 'Línea de sonrisa fina en tono fucsia vibrante con base nude natural.')">
+                    <div class="w-full h-full bg-gradient-to-br from-pink-200 via-rose-100 to-rose-50 p-4 flex flex-col justify-center items-center text-center transition duration-500 group-hover:scale-105">
+                        <span class="text-4xl mb-2">💖</span>
+                        <p class="font-playfair text-dark-plum font-semibold text-sm sm:text-base">Frenchie Pink</p>
+                        <span class="text-[11px] text-slate-500">Borde fucsia pop</span>
+                    </div>
+                    <div class="absolute inset-0 bg-dark-plum/60 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center p-3 text-white text-center">
+                        <span class="text-xs font-medium">Ver detalle 🔍</span>
+                    </div>
+                </div>
+
+                <!-- Item 4: Mariposas Celestes y Lila -->
+                <div class="group relative rounded-2xl overflow-hidden bg-rose-100 aspect-square shadow-sm cursor-pointer" onclick="openPhotoModal('Mariposas & Lilas', 'Diseño romántico con efecto mariposa celeste y puntas lilas pastel.')">
+                    <div class="w-full h-full bg-gradient-to-bl from-purple-100 via-blue-50 to-pink-100 p-4 flex flex-col justify-center items-center text-center transition duration-500 group-hover:scale-105">
+                        <span class="text-4xl mb-2">🦋</span>
+                        <p class="font-playfair text-dark-plum font-semibold text-sm sm:text-base">Butterfly Nail Art</p>
+                        <span class="text-[11px] text-slate-500">Celeste & Lila</span>
+                    </div>
+                    <div class="absolute inset-0 bg-dark-plum/60 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center p-3 text-white text-center">
+                        <span class="text-xs font-medium">Ver detalle 🔍</span>
+                    </div>
+                </div>
+
+                <!-- Item 5: Blanco Minimalista -->
+                <div class="group relative rounded-2xl overflow-hidden bg-rose-100 aspect-square shadow-sm cursor-pointer" onclick="openPhotoModal('Milky White Clásico', 'Tono blanco lechoso uniforme, prolijo y sofisticado para toda ocasión.')">
+                    <div class="w-full h-full bg-gradient-to-b from-white via-rose-50 to-pink-50 p-4 flex flex-col justify-center items-center text-center transition duration-500 group-hover:scale-105">
+                        <span class="text-4xl mb-2">🤍</span>
+                        <p class="font-playfair text-dark-plum font-semibold text-sm sm:text-base">Milky White</p>
+                        <span class="text-[11px] text-slate-500">Minimalista pulcro</span>
+                    </div>
+                    <div class="absolute inset-0 bg-dark-plum/60 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center p-3 text-white text-center">
+                        <span class="text-xs font-medium">Ver detalle 🔍</span>
+                    </div>
+                </div>
+
+                <!-- Item 6: Efecto Cromo / Espejo -->
+                <div class="group relative rounded-2xl overflow-hidden bg-rose-100 aspect-square shadow-sm cursor-pointer" onclick="openPhotoModal('Efecto Espejo Gold', 'Polvo cromo dorado/bronce con acabado futurista y brillante.')">
+                    <div class="w-full h-full bg-gradient-to-tr from-amber-100 via-yellow-50 to-rose-100 p-4 flex flex-col justify-center items-center text-center transition duration-500 group-hover:scale-105">
+                        <span class="text-4xl mb-2">🪞</span>
+                        <p class="font-playfair text-dark-plum font-semibold text-sm sm:text-base">Chrome Effect</p>
+                        <span class="text-[11px] text-slate-500">Acabado metálico</span>
+                    </div>
+                    <div class="absolute inset-0 bg-dark-plum/60 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center p-3 text-white text-center">
+                        <span class="text-xs font-medium">Ver detalle 🔍</span>
+                    </div>
+                </div>
+
+                <!-- Item 7: Negro Elegante -->
+                <div class="group relative rounded-2xl overflow-hidden bg-rose-100 aspect-square shadow-sm cursor-pointer" onclick="openPhotoModal('Total Black Glam', 'Esmaltado en negro profundo con acabado extra brillante y manicura rusa limpia.')">
+                    <div class="w-full h-full bg-gradient-to-br from-slate-200 via-rose-100 to-purple-100 p-4 flex flex-col justify-center items-center text-center transition duration-500 group-hover:scale-105">
+                        <span class="text-4xl mb-2">🖤</span>
+                        <p class="font-playfair text-dark-plum font-semibold text-sm sm:text-base">Black Glossy</p>
+                        <span class="text-[11px] text-slate-500">Elegancia sobria</span>
+                    </div>
+                    <div class="absolute inset-0 bg-dark-plum/60 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center p-3 text-white text-center">
+                        <span class="text-xs font-medium">Ver detalle 🔍</span>
+                    </div>
+                </div>
+
+                <!-- Item 8: French Blanco en V -->
+                <div class="group relative rounded-2xl overflow-hidden bg-rose-100 aspect-square shadow-sm cursor-pointer" onclick="openPhotoModal('French en V Moderno', 'Líneas angulares estilizadas que estilizan la forma de la uña.')">
+                    <div class="w-full h-full bg-gradient-to-tl from-pink-100 via-rose-50 to-purple-50 p-4 flex flex-col justify-center items-center text-center transition duration-500 group-hover:scale-105">
+                        <span class="text-4xl mb-2">💅</span>
+                        <p class="font-playfair text-dark-plum font-semibold text-sm sm:text-base">French Geométrico</p>
+                        <span class="text-[11px] text-slate-500">Diseño en V</span>
+                    </div>
+                    <div class="absolute inset-0 bg-dark-plum/60 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center p-3 text-white text-center">
+                        <span class="text-xs font-medium">Ver detalle 🔍</span>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="sobre-mi" class="py-16 bg-white/70 border-y border-rose-100/70 relative">
+        <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid md:grid-cols-12 gap-10 items-center">
+                
+                <div class="md:col-span-5 text-center">
+                    <div class="relative inline-block">
+                        <div class="w-56 h-56 sm:w-64 sm:h-64 rounded-full p-2 bg-gradient-to-tr from-rose-deep via-rose-accent to-pink-200 shadow-xl mx-auto">
+                            <!-- Visual Avatar Representation -->
+                            <div class="w-full h-full rounded-full bg-rose-50 flex flex-col items-center justify-center text-center p-4 border-4 border-white overflow-hidden">
+                                <span class="text-6xl mb-2">🌸</span>
+                                <span class="font-script text-3xl text-rose-deep">Ayline</span>
+                                <span class="text-[11px] font-semibold text-slate-400 tracking-wider uppercase">Nail Artist</span>
+                            </div>
+                        </div>
+                        <div class="absolute bottom-2 right-4 bg-white px-3 py-1.5 rounded-full shadow-md text-xs font-bold text-rose-deep border border-rose-100">
+                            San Joaquín 📍
+                        </div>
+                    </div>
+                </div>
+
+                <div class="md:col-span-7 space-y-4 text-left">
+                    <span class="text-rose-deep text-xs font-semibold uppercase tracking-widest bg-rose-soft/60 px-3 py-1 rounded-full">Conóceme</span>
+                    <h2 class="text-3xl font-bold font-playfair text-dark-plum">¡Hola! Soy Ayline ✨</h2>
+                    <p class="text-slate-600 text-sm sm:text-base leading-relaxed">
+                        Soy la creadora detrás de <strong class="text-rose-deep">@lilly.nails.05</strong>. Este es un proyecto nacido desde el corazón, con fe y guiado por Dios, enfocado en regalarte un momento de autocuidado, relajación y unas manos que hablen de ti.
+                    </p>
+                    <p class="text-slate-600 text-sm leading-relaxed">
+                        Me enfoco en trabajar con paciencia, prolijidad y materiales seguros para no maltratar tu uña natural. Ya sea que busques algo tierno, minimalista o un diseño cargado de brillo para una ocasión especial, estaré feliz de recibirte en mi espacio.
+                    </p>
+
+                    <div class="grid grid-cols-2 gap-4 pt-4">
+                        <div class="p-3.5 rounded-2xl bg-rose-blush/80 border border-rose-100">
+                            <span class="text-rose-deep font-bold text-lg block">100%</span>
+                            <span class="text-xs text-slate-600">Amor y dedicación en cada detalle</span>
+                        </div>
+                        <div class="p-3.5 rounded-2xl bg-rose-blush/80 border border-rose-100">
+                            <span class="text-rose-deep font-bold text-lg block">Higiene</span>
+                            <span class="text-xs text-slate-600">Herramientas desinfectadas y seguras</span>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Appointment & Contact Section -->
+    <section id="contacto" class="py-16">
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="bg-gradient-to-br from-white via-rose-soft/40 to-pink-100/50 rounded-3xl p-8 sm:p-12 border border-rose-200/80 shadow-xl relative overflow-hidden">
+                <div class="text-center max-w-xl mx-auto space-y-3">
+                    <span class="w-12 h-12 rounded-full bg-rose-deep text-white flex items-center justify-center mx-auto text-xl shadow-md">
+                        <i class="fab fa-whatsapp"></i>
+                    </span>
+                    <h2 class="text-3xl font-bold font-playfair text-dark-plum">¿Lista para consentir tus uñas?</h2>
+                    <p class="text-slate-600 text-sm sm:text-base">
+                        Atención con cita previa en la comuna de <strong>San Joaquín</strong>. Escríbeme directamente para consultar disponibilidad de horarios.
+                    </p>
+                </div>
+
+                <!-- Fast booking interactive form -->
+                <div class="mt-8 max-w-md mx-auto bg-white/90 backdrop-blur rounded-2xl p-6 shadow-sm border border-rose-100 space-y-4">
+                    <div>
+                        <label class="block text-xs font-semibold text-dark-plum mb-1">Tu Nombre</label>
+                        <input type="text" id="clientName" placeholder="Ej: Camila Silva" class="w-full text-sm px-4 py-2.5 rounded-xl border border-rose-200 focus:outline-none focus:ring-2 focus:ring-rose-accent/40 bg-white">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-semibold text-dark-plum mb-1">Servicio de interés</label>
+                        <select id="serviceSelect" class="w-full text-sm px-4 py-2.5 rounded-xl border border-rose-200 focus:outline-none focus:ring-2 focus:ring-rose-accent/40 bg-white">
+                            <option value="Esmaltado Permanente">Esmaltado Permanente ($12.000+)</option>
+                            <option value="Softgel Tips">Softgel ($18.000+)</option>
+                            <option value="Polygel o Kapping">Polygel / Kapping ($20.000+)</option>
+                            <option value="Manicura Rusa / Combinada">Manicura Rusa ($10.000+)</option>
+                            <option value="Nail Art Personalizado">Nail Art Personalizado</option>
+                            <option value="Retiro de Sistema">Retiro & Tratamiento</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block text-xs font-semibold text-dark-plum mb-1">Día u horario preferido (opcional)</label>
+                        <input type="text" id="clientTime" placeholder="Ej: Sábado por la tarde" class="w-full text-sm px-4 py-2.5 rounded-xl border border-rose-200 focus:outline-none focus:ring-2 focus:ring-rose-accent/40 bg-white">
+                    </div>
+
+                    <button onclick="sendQuickWhatsApp()" class="w-full py-3 rounded-xl bg-gradient-to-r from-emerald-500 to-teal-500 hover:from-emerald-600 hover:to-teal-600 text-white font-medium text-sm flex items-center justify-center gap-2 shadow-md transition">
+                        <i class="fab fa-whatsapp text-lg"></i>
+                        <span>Enviar mensaje directo a WhatsApp</span>
+                    </button>
+                    <p class="text-[11px] text-center text-slate-400">Te redirigirá a WhatsApp con los datos ya escritos.</p>
+                </div>
+
+                <div class="mt-8 flex flex-wrap justify-center items-center gap-6 text-xs text-dark-plum/80 font-medium">
+                    <span class="flex items-center gap-2"><i class="fas fa-map-marker-alt text-rose-deep"></i> Comuna de San Joaquín, Santiago</span>
+                    <a href="https://instagram.com/lilly.nails.05" target="_blank" class="flex items-center gap-2 hover:text-rose-deep transition">
+                        <i class="fab fa-instagram text-rose-deep"></i> @lilly.nails.05
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-white border-t border-rose-100 py-8">
+        <div class="max-w-6xl mx-auto px-4 text-center space-y-3">
+            <span class="font-playfair text-xl font-bold text-dark-plum">lilly.nails.05</span>
+            <p class="text-xs text-slate-500 italic">"Emprendimiento guiado por Dios" • Hecho con amor por Ayline en San Joaquín</p>
+            <div class="flex justify-center space-x-4 pt-2">
+                <a href="https://instagram.com/lilly.nails.05" target="_blank" class="text-slate-400 hover:text-rose-deep text-lg transition">
+                    <i class="fab fa-instagram"></i>
+                </a>
+                <button onclick="openBookingModal()" class="text-slate-400 hover:text-emerald-500 text-lg transition">
+                    <i class="fab fa-whatsapp"></i>
+                </button>
+            </div>
+            <p class="text-[11px] text-slate-400 pt-4">© 2026 lilly.nails.05 - Todos los derechos reservados.</p>
+        </div>
+    </footer>
+
+    <!-- Booking Modal -->
+    <div id="bookingModal" class="fixed inset-0 z-50 hidden bg-black/40 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="bg-white rounded-3xl max-w-sm w-full p-6 shadow-2xl border border-rose-100 transform transition-all relative">
+            <button onclick="closeBookingModal()" class="absolute top-4 right-4 text-slate-400 hover:text-dark-plum text-xl">
+                &times;
+            </button>
+            <div class="text-center mb-5">
+                <div class="w-12 h-12 bg-rose-50 text-rose-deep rounded-full flex items-center justify-center mx-auto text-xl mb-2">
+                    💅
+                </div>
+                <h3 class="font-playfair font-bold text-xl text-dark-plum">Agendar con Ayline</h3>
+                <p class="text-xs text-slate-500">¿Para cuándo te gustaría lucir tus uñas?</p>
+            </div>
+
+            <div class="space-y-3.5">
+                <div>
+                    <label class="text-xs font-medium text-slate-700 block mb-1">Nombre</label>
+                    <input type="text" id="modalName" placeholder="Tu nombre" class="w-full text-xs sm:text-sm px-3.5 py-2.5 rounded-xl border border-rose-200 focus:outline-none focus:ring-1 focus:ring-rose-deep">
+                </div>
+                <div>
+                    <label class="text-xs font-medium text-slate-700 block mb-1">Servicio</label>
+                    <input type="text" id="modalService" value="Esmaltado permanente" class="w-full text-xs sm:text-sm px-3.5 py-2.5 rounded-xl border border-rose-200 focus:outline-none focus:ring-1 focus:ring-rose-deep">
+                </div>
+                <div>
+                    <label class="text-xs font-medium text-slate-700 block mb-1">Preferencia de fecha / turno</label>
+                    <input type="text" id="modalDate" placeholder="Ej: Este viernes a las 17:00" class="w-full text-xs sm:text-sm px-3.5 py-2.5 rounded-xl border border-rose-200 focus:outline-none focus:ring-1 focus:ring-rose-deep">
+                </div>
+                <button onclick="confirmModalWhatsApp()" class="w-full mt-2 py-3 rounded-xl bg-gradient-to-r from-emerald-500 to-teal-500 text-white font-medium text-xs sm:text-sm flex items-center justify-center gap-2 shadow hover:opacity-95 transition">
+                    <i class="fab fa-whatsapp text-lg"></i>
+                    <span>Contactar por WhatsApp</span>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Photo Lightbox Modal -->
+    <div id="photoModal" class="fixed inset-0 z-50 hidden bg-black/60 backdrop-blur-sm flex items-center justify-center p-4" onclick="closePhotoModal()">
+        <div class="bg-white rounded-3xl max-w-sm w-full p-6 text-center shadow-2xl border border-rose-100" onclick="event.stopPropagation()">
+            <div id="photoPlaceholder" class="w-full h-44 rounded-2xl bg-gradient-to-tr from-pink-100 via-rose-50 to-purple-50 flex items-center justify-center text-5xl mb-4 shadow-inner">
+                💅
+            </div>
+            <h3 id="photoTitle" class="font-playfair font-bold text-lg text-dark-plum"></h3>
+            <p id="photoDesc" class="text-xs text-slate-600 mt-2 mb-5"></p>
+            <div class="flex gap-2">
+                <button onclick="closePhotoModal()" class="flex-1 py-2 text-xs font-medium rounded-xl border border-slate-200 text-slate-600 hover:bg-slate-50">
+                    Cerrar
+                </button>
+                <button onclick="bookThisStyle()" class="flex-1 py-2 text-xs font-medium rounded-xl bg-rose-deep text-white hover:opacity-90">
+                    Pedir este estilo
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Interactive Scripts -->
+    <script>
+        // Number placeholder: Replace with Ayline's WhatsApp number (e.g. Chile code +569...)
+        const WHATSAPP_PHONE = "56900000000";
+
+        // Mobile Menu Toggle
+        const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+        const mobileMenu = document.getElementById('mobileMenu');
+
+        function toggleMenu() {
+            mobileMenu.classList.toggle('hidden');
+        }
+        if (mobileMenuBtn) {
+            mobileMenuBtn.addEventListener('click', toggleMenu);
+        }
+
+        // Booking Modal Management
+        const bookingModal = document.getElementById('bookingModal');
+        const modalServiceInput = document.getElementById('modalService');
+
+        function openBookingModal(defaultService = "Esmaltado Permanente") {
+            if (modalServiceInput) modalServiceInput.value = defaultService;
+            bookingModal.classList.remove('hidden');
+        }
+
+        function closeBookingModal() {
+            bookingModal.classList.add('hidden');
+        }
+
+        function selectService(serviceName) {
+            openBookingModal(serviceName);
+        }
+
+        function confirmModalWhatsApp() {
+            const name = document.getElementById('modalName').value.trim() || 'Hola';
+            const service = document.getElementById('modalService').value.trim() || 'un servicio';
+            const date = document.getElementById('modalDate').value.trim();
+
+            let message = `¡Hola Ayline! 🌸 Mi nombre es ${name}. Quisiera consultar disponibilidad para agendar *${service}*`;
+            if (date) {
+                message += ` (preferencia: ${date})`;
+            }
+            message += ` en San Joaquín. ¿Tendrás turnos disponibles? ✨`;
+
+            const encodedMsg = encodeURIComponent(message);
+            window.open(`https://wa.me/${WHATSAPP_PHONE}?text=${encodedMsg}`, '_blank');
+            closeBookingModal();
+        }
+
+        // Quick Booking Form from Footer Section
+        function sendQuickWhatsApp() {
+            const name = document.getElementById('clientName').value.trim() || 'Hola';
+            const service = document.getElementById('serviceSelect').value;
+            const time = document.getElementById('clientTime').value.trim();
+
+            let msg = `Hola Ayline 💕 Soy ${name}. Vi tu página de uñas y me interesa agendar una cita para *${service}*`;
+            if (time) {
+                msg += ` para el horario: ${time}`;
+            }
+            msg += `. ¿Podrías darme información de turnos disponibles en San Joaquín? Gracias ✨`;
+
+            window.open(`https://wa.me/${WHATSAPP_PHONE}?text=${encodeURIComponent(msg)}`, '_blank');
+        }
+
+        // Gallery Modal Preview
+        let currentStyleSelected = "";
+        function openPhotoModal(title, description) {
+            currentStyleSelected = title;
+            document.getElementById('photoTitle').innerText = title;
+            document.getElementById('photoDesc').innerText = description;
+            document.getElementById('photoModal').classList.remove('hidden');
+        }
+
+        function closePhotoModal() {
+            document.getElementById('photoModal').classList.add('hidden');
+        }
+
+        function bookThisStyle() {
+            closePhotoModal();
+            openBookingModal(currentStyleSelected);
+        }
+
+        // Close modal on Escape
+        window.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') {
+                closeBookingModal();
+                closePhotoModal();
+            }
+        });
+    </script>
+</body>
+</html>

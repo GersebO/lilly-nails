@@ -52,13 +52,13 @@ cp -r app/.next/static build/web.new/.next/static
 cp -r app/public build/web.new/public
 
 echo "== Reemplazo"
-swap() { # carpeta_nueva carpeta_en_uso
-  rm -rf "$2.old"
-  if [ -d "$2" ]; then mv "$2" "$2.old"; fi
+swap() { # carpeta_nueva carpeta_en_uso copia_anterior
+  rm -rf "$3"
+  if [ -d "$2" ]; then mv "$2" "$3"; fi
   mv "$1" "$2"
 }
-[ -n "$ONLY_FRONT" ] || swap build/api.new api/dist
-swap build/web.new build/web
+[ -n "$ONLY_FRONT" ] || swap build/api.new api/dist build/api.old
+swap build/web.new build/web build/web.old
 
 echo "== PM2"
 # Si lilly-web venía de otra carpeta, PM2 no cambia la ruta al recargar: se vuelve a crear

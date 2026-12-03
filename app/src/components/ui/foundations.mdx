@@ -1,0 +1,74 @@
+import { Meta, ColorPalette, ColorItem, Typeset } from '@storybook/addon-docs/blocks'
+
+<Meta title="Fundamentos/Tokens" />
+
+# Tokens de diseño — lilly.nails.05
+
+Todos los componentes de `src/components/ui/` consumen exclusivamente los tokens definidos en `src/app/globals.css` (sin colores hex sueltos). Los tonos de texto pequeño y botones cumplen contraste **WCAG AA** (≥ 4.5:1) dentro de la misma familia rosada.
+
+## Colores
+
+<ColorPalette>
+  <ColorItem
+    title="Familia Rosada (Identidad)"
+    subtitle="rose-blush · rose-soft · rose-accent · rose-deep"
+    colors={{
+      'rose-blush': '#FFF0F5',
+      'rose-soft': '#FDE2E8',
+      'rose-accent': '#F48FB1',
+      'rose-deep': '#EC407A',
+    }}
+  />
+  <ColorItem
+    title="Acciones y Contraste WCAG AA"
+    subtitle="primary · rose-text · whatsapp · dark-plum"
+    colors={{
+      primary: '#C2185B',
+      'rose-text': '#AD1457',
+      whatsapp: '#047857',
+      'dark-plum': '#382229',
+    }}
+  />
+  <ColorItem
+    title="Pasteles de Apoyo"
+    subtitle="pastel-lavender · pastel-gold · pastel-sage"
+    colors={{
+      'pastel-lavender': '#EDE7F6',
+      'pastel-gold': '#DFB76C',
+      'pastel-sage': '#E8F5E9',
+    }}
+  />
+</ColorPalette>
+
+## Tipografía
+
+<Typeset
+  fontFamily="Playfair Display"
+  fontSizes={[20, 24, 30, 36, 48]}
+  fontWeight={700}
+  sampleText="Uñas hermosas con amor y dedicación"
+/>
+
+<Typeset
+  fontFamily="Poppins"
+  fontSizes={[12, 14, 16, 18]}
+  fontWeight={400}
+  sampleText="Técnicas modernas y productos profesionales en San Joaquín."
+/>
+
+<Typeset
+  fontFamily="Sacramento"
+  fontSizes={[32, 44, 56]}
+  fontWeight={400}
+  sampleText="amor y dedicación"
+/>
+
+## Niveles de `src/components/ui/`
+
+| Nivel | Carpeta | Regla |
+|---|---|---|
+| Atoms | `ui/atoms/` | Componentes base de `shadcn/ui` (solo extensiones en `cva`) y átomos propios con `cva`, `data-slot` y `cn()`. |
+| Molecules | `ui/molecules/` | Composición acotada de átomos con una sola responsabilidad visual. |
+| Organisms | `ui/organisms/` | Secciones completas de la landing y módulos presentacionales del panel `/admin`. |
+| Templates | `ui/templates/` | `public-landing-layout`, `app-shell` y `auth-layout` (único lugar donde se renderiza el logo). |
+| Pages | `ui/pages/` | Prototipos ensamblados en Storybook (`tags: ['dev', '!autodocs']`). |

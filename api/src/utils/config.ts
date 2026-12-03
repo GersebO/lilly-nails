@@ -22,7 +22,7 @@ const config = {
 
   db: {
     host: requireEnv("DB_HOST", "127.0.0.1"),
-    port: parseInt(requireEnv("DB_PORT", "5432"), 10),
+    port: parseInt(requireEnv("DB_PORT", "5435"), 10),
     name: requireEnv("DB_NAME", "lilly_nails"),
     user: requireEnv("DB_USER", "lilly_nails_user"),
     password: requireEnv("DB_PASSWORD"),

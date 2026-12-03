@@ -73,3 +73,5 @@ Dejar la base de la Fase 0 verificada en esta VM y con una base de datos propia 
 
 ## Desviaciones aprobadas durante la implementación
 - Respecto del plan adaptado: `deploy/setup-env.sh` se adelanta de LILLY-003A a esta tarea, porque la base necesita `api/.env`. (Se aprueba junto con este plan.)
+- Pedido por el usuario durante la implementación: el puerto por defecto de la base en `api/src/utils/config.ts` pasa de 5432 a 5435.
+- Pedido por el usuario durante la implementación: `test:storybook` (parte de CA-2) queda pendiente para LILLY-001B, porque aún no hay historias.

@@ -1,6 +1,6 @@
 'use client'
 
-import { useState } from 'react'
+import { useRef, useState } from 'react'
 import { BookingFormFields, type BookingFormValues } from '@/components/ui/molecules/booking-form-fields'
 import { useBookingRequest } from '@/store/hooks/useBookingRequest.hook'
 import type { IService } from '@/store/interfaces/service.interface'
@@ -26,6 +26,9 @@ export function BookingForm({ idPrefix, services, whatsappPhone, initialService 
   const [errors, setErrors] = useState<Partial<Record<keyof BookingFormValues, string>>>({})
   const [notice, setNotice] = useState('')
 
+  // Última solicitud guardada: un doble toque no la duplica
+  const lastSaved = useRef('')
+
   const selected = services.find((service) => service.name === values.serviceKey)
 
   const handleSubmit = () => {
@@ -37,13 +40,18 @@ export function BookingForm({ idPrefix, services, whatsappPhone, initialService 
     const preferredTime = values.preferredTime.trim()
 
     // Se guarda sin esperar la respuesta: si falla, WhatsApp se abre igual
-    if (selected.id) {
-      void bookingRequestCreate({
-        clientName,
-        serviceId: selected.id,
-        ...(styleRef && { styleRef }),
-        ...(preferredTime && { preferredTime }),
-        ...(values.website && { website: values.website }),
+    const payload = {
+      clientName,
+      serviceId: selected.id,
+      ...(styleRef && { styleRef }),
+      ...(preferredTime && { preferredTime }),
+      ...(values.website && { website: values.website }),
+    }
+    const signature = JSON.stringify(payload)
+    if (selected.id && lastSaved.current !== signature) {
+      lastSaved.current = signature
+      void bookingRequestCreate(payload).then((saved) => {
+        if (!saved) lastSaved.current = ''
       })
     }
     setNotice('Abriendo WhatsApp…')

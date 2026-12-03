@@ -54,4 +54,7 @@ curl -fsS --retry 30 --retry-delay 1 --retry-connrefused -o /dev/null http://127
 curl -fsS --retry 30 --retry-delay 1 --retry-connrefused -o /dev/null http://127.0.0.1:3041/health
 
 echo "== Recorrido"
+# Una solicitud de ejemplo, enviada como lo hace el sitio
+SERVICE_ID="$(curl -fsS http://127.0.0.1:3041/api/v1/services/getPublic | node -e 'let s="";process.stdin.on("data",d=>s+=d).on("end",()=>process.stdout.write(JSON.parse(s).data[0].id))')"
+curl -fsS -o /dev/null --data-urlencode "clientName=Camila Prueba" --data-urlencode "serviceId=$SERVICE_ID" http://127.0.0.1:3041/api/v1/bookings/createPublic
 ( cd app && SITE_URL=http://localhost:3040 node tests/e2e/admin.mjs ) || { tail -20 "$TMP/api.log"; exit 1; }

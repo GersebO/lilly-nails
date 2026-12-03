@@ -1,3 +1,5 @@
-export default function BookingsPage() {
-  return <p className="text-muted-foreground">Aquí verás las solicitudes.</p>
+import { BookingList } from '@/components/functional/bookingRequest/BookingList'
+
+export default function Page() {
+  return <BookingList />
 }

@@ -1,6 +1,6 @@
 import * as BookingRequestModel from "../models/bookingRequest";
-import type { BookingReceipt } from "../interfaces/models/bookingRequest";
-import type { CreatePublicBookingInput } from "../schemas/bookingRequest";
+import type { BookingReceipt, BookingRequest } from "../interfaces/models/bookingRequest";
+import type { BookingFilterInput, CreatePublicBookingInput, UpsertBookingInput } from "../schemas/bookingRequest";
 import logger from "../utils/logger";
 
 /**
@@ -15,4 +15,20 @@ export async function createPublic(input: CreatePublicBookingInput): Promise<Boo
 
   await BookingRequestModel.createPublic(input);
   return { received: true };
+}
+
+export function getAll(): Promise<BookingRequest[]> {
+  return BookingRequestModel.getAll();
+}
+
+export function getByFields(filters: BookingFilterInput): Promise<BookingRequest[]> {
+  return BookingRequestModel.getByFields(filters.status);
+}
+
+export function upsert(data: UpsertBookingInput): Promise<BookingRequest> {
+  return BookingRequestModel.upsert(data);
+}
+
+export function remove(id: string): Promise<BookingRequest[]> {
+  return BookingRequestModel.remove(id);
 }

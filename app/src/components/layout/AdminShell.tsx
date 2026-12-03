@@ -1,12 +1,14 @@
 'use client'
 
 import { usePathname, useRouter } from 'next/navigation'
-import { CalendarCheck } from 'lucide-react'
+import { CalendarCheck, Sparkles, Store } from 'lucide-react'
 import { AppShell, type ShellItem } from '@/components/ui/templates/app-shell'
 import { useAuth } from '@/store/hooks/useAuth.hook'
 
 const ITEMS: ShellItem[] = [
   { id: 'bookings', href: '/admin/bookings', label: 'Solicitudes', icon: CalendarCheck },
+  { id: 'services', href: '/admin/services', label: 'Servicios', icon: Sparkles },
+  { id: 'settings', href: '/admin/settings', label: 'Mi negocio', icon: Store },
 ]
 
 export function AdminShell({ children }: { children: React.ReactNode }) {

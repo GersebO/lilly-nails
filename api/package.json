@@ -13,7 +13,8 @@
     "db:migrate": "dbmate --no-dump-schema --migrations-dir migrations up",
     "db:rollback": "dbmate --no-dump-schema --migrations-dir migrations down",
     "db:status": "dbmate --no-dump-schema --migrations-dir migrations status",
-    "db:seed": "tsc && node dist/scripts/seedData.js"
+    "db:seed": "tsc && node dist/scripts/seedData.js",
+    "db:set-whatsapp": "tsc && node dist/scripts/setWhatsapp.js"
   },
   "dependencies": {
     "bcryptjs": "^3.0.2",

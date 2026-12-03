@@ -1,0 +1,38 @@
+# Claude Code local state
+.claude/.state/
+.claude/settings.local.json
+
+# Dependencies
+node_modules/
+.pnp
+.pnp.js
+
+# Build outputs
+dist/
+build/
+.next/
+out/
+storybook-static/
+coverage/
+*.tsbuildinfo
+next-env.d.ts
+/app/AGENTS.md
+
+# Environment
+.env
+.env.local
+.env.*.local
+.env.development
+.env.production
+!.env.example
+
+# Uploads & runtime data
+uploads/
+logs/
+*.log
+
+# IDE & OS
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

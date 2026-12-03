@@ -1,0 +1,140 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+
+@import "@fontsource/playfair-display/400.css";
+@import "@fontsource/playfair-display/600.css";
+@import "@fontsource/playfair-display/700.css";
+@import "@fontsource/playfair-display/400-italic.css";
+@import "@fontsource/poppins/300.css";
+@import "@fontsource/poppins/400.css";
+@import "@fontsource/poppins/500.css";
+@import "@fontsource/poppins/600.css";
+@import "@fontsource/sacramento/400.css";
+
+@theme inline {
+  /* Tipografías */
+  --font-sans: "Poppins", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Playfair Display", ui-serif, Georgia, serif;
+  --font-script: "Sacramento", cursive;
+
+  /* Identidad visual lilly.nails.05 */
+  --color-rose-blush: var(--rose-blush);
+  --color-rose-soft: var(--rose-soft);
+  --color-rose-accent: var(--rose-accent);
+  --color-rose-deep: var(--rose-deep);
+  --color-rose-text: var(--rose-text);
+  --color-pastel-lavender: var(--pastel-lavender);
+  --color-pastel-gold: var(--pastel-gold);
+  --color-pastel-sage: var(--pastel-sage);
+  --color-dark-plum: var(--dark-plum);
+
+  /* Semánticos (shadcn/ui + aplicación) */
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+
+  /* Estados & acciones */
+  --color-whatsapp: var(--whatsapp);
+  --color-whatsapp-hover: var(--whatsapp-hover);
+  --color-whatsapp-foreground: var(--whatsapp-foreground);
+  --color-success: var(--success);
+  --color-success-soft: var(--success-soft);
+  --color-warning: var(--warning);
+  --color-warning-soft: var(--warning-soft);
+
+  /* Sombras */
+  --shadow-soft: 0 10px 30px -5px rgb(244 143 177 / 0.2);
+  --shadow-glow: 0 12px 28px -4px rgb(194 24 91 / 0.28);
+
+  /* Radios */
+  --radius-sm: calc(var(--radius) * 0.6);
+  --radius-md: calc(var(--radius) * 0.8);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) * 1.4);
+  --radius-2xl: calc(var(--radius) * 1.8);
+  --radius-3xl: calc(var(--radius) * 2.4);
+}
+
+:root {
+  --radius: 0.75rem;
+
+  /* Paleta original ESPEC §3 */
+  --rose-blush: #fff0f5;
+  --rose-soft: #fde2e8;
+  --rose-accent: #f48fb1;
+  --rose-deep: #ec407a;
+  --pastel-lavender: #ede7f6;
+  --pastel-gold: #dfb76c;
+  --pastel-sage: #e8f5e9;
+  --dark-plum: #382229;
+
+  /* Tonos accesibles WCAG AA (misma familia rosada para texto pequeño y botones) */
+  --rose-text: #ad1457;
+  --primary: #c2185b;
+  --primary-foreground: #ffffff;
+
+  --background: #fff9fa;
+  --background-end: #faf5ff;
+  --foreground: #382229;
+  --card: #ffffff;
+  --card-foreground: #382229;
+  --popover: #ffffff;
+  --popover-foreground: #382229;
+  --secondary: #fde2e8;
+  --secondary-foreground: #382229;
+  --muted: #fff0f5;
+  --muted-foreground: #5b464e;
+  --accent: #ede7f6;
+  --accent-foreground: #382229;
+  --destructive: #b91c1c;
+  --destructive-foreground: #ffffff;
+  --border: #f8cbd8;
+  --input: #f4b7c9;
+  --ring: #c2185b;
+
+  --whatsapp: #047857;
+  --whatsapp-hover: #065f46;
+  --whatsapp-foreground: #ffffff;
+  --success: #15803d;
+  --success-soft: #e8f5e9;
+  --warning: #92400e;
+  --warning-soft: #fef3c7;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: var(--font-sans);
+  background: linear-gradient(
+    135deg,
+    var(--background) 0%,
+    var(--rose-blush) 50%,
+    var(--background-end) 100%
+  );
+  color: var(--foreground);
+  min-height: 100vh;
+}
+
+.frosted-glass {
+  background: rgb(255 255 255 / 0.86);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+}

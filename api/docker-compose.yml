@@ -1,0 +1,22 @@
+services:
+  postgres:
+    image: postgres:16-alpine
+    container_name: lilly-nails-postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: ${DB_NAME:-lilly_nails}
+      POSTGRES_USER: ${DB_USER:-lilly_nails_user}
+      POSTGRES_PASSWORD: ${DB_PASSWORD:-change_me_local_password}
+      TZ: America/Santiago
+    ports:
+      - "127.0.0.1:5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${DB_USER:-lilly_nails_user} -d ${DB_NAME:-lilly_nails}"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+volumes:
+  postgres_data:

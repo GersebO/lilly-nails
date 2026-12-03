@@ -1,0 +1,108 @@
+import { Meta, ColorPalette, ColorItem, Typeset } from '@storybook/addon-docs/blocks'
+
+<Meta title="Fundamentos/Tokens" />
+
+# Tokens de diseño — lilly.nails.05
+
+Todos los componentes de `src/components/ui/` consumen exclusivamente los tokens definidos en `src/app/globals.css` (sin colores hex sueltos). Los tonos de texto pequeño y botones cumplen contraste **WCAG AA** (≥ 4.5:1) dentro de la misma familia rosada.
+
+## Colores
+
+<ColorPalette>
+  <ColorItem
+    title="Familia Rosada (Identidad)"
+    subtitle="rose-blush · rose-soft · rose-accent · rose-deep"
+    colors={{
+      'rose-blush': '#FFF0F5',
+      'rose-soft': '#FDE2E8',
+      'rose-accent': '#F48FB1',
+      'rose-deep': '#EC407A',
+    }}
+  />
+  <ColorItem
+    title="Acciones y Contraste WCAG AA"
+    subtitle="primary · rose-text · whatsapp · dark-plum"
+    colors={{
+      primary: '#C2185B',
+      'rose-text': '#AD1457',
+      whatsapp: '#047857',
+      'dark-plum': '#382229',
+    }}
+  />
+  <ColorItem
+    title="Pasteles de Apoyo"
+    subtitle="pastel-lavender · pastel-gold · pastel-sage"
+    colors={{
+      'pastel-lavender': '#EDE7F6',
+      'pastel-gold': '#DFB76C',
+      'pastel-sage': '#E8F5E9',
+    }}
+  />
+  <ColorItem
+    title="Superficies y Texto Semántico"
+    subtitle="background · background-end · muted-foreground · border"
+    colors={{
+      background: '#FFF9FA',
+      'background-end': '#FAF5FF',
+      'muted-foreground': '#5B464E',
+      border: '#F8CBD8',
+    }}
+  />
+  <ColorItem
+    title="Estados"
+    subtitle="success · success-soft · warning · warning-soft · destructive"
+    colors={{
+      success: '#15803D',
+      'success-soft': '#E8F5E9',
+      warning: '#92400E',
+      'warning-soft': '#FEF3C7',
+      destructive: '#B91C1C',
+    }}
+  />
+</ColorPalette>
+
+## Tipografía
+
+<Typeset
+  fontFamily="Playfair Display"
+  fontSizes={[20, 24, 30, 36, 48]}
+  fontWeight={700}
+  sampleText="Uñas hermosas con amor y dedicación"
+/>
+
+<Typeset
+  fontFamily="Poppins"
+  fontSizes={[12, 14, 16, 18]}
+  fontWeight={400}
+  sampleText="Técnicas modernas y productos profesionales en San Joaquín."
+/>
+
+<Typeset
+  fontFamily="Sacramento"
+  fontSizes={[32, 44, 56]}
+  fontWeight={400}
+  sampleText="amor y dedicación"
+/>
+
+## Radios y Sombras
+
+| Token | Valor | Uso |
+|---|---|---|
+| `--radius-sm` | `0.45rem` (`calc(var(--radius) * 0.6)`) | Badges compactos y etiquetas |
+| `--radius-md` | `0.6rem` (`calc(var(--radius) * 0.8)`) | Inputs secundarios y elementos internos |
+| `--radius-lg` | `0.75rem` (`var(--radius)`) | Campos de formulario y botones estándar |
+| `--radius-xl` | `1.05rem` (`calc(var(--radius) * 1.4)`) | Tarjetas internas y previews |
+| `--radius-2xl` | `1.35rem` (`calc(var(--radius) * 1.8)`) | Ítems de galería y banners |
+| `--radius-3xl` | `1.8rem` (`calc(var(--radius) * 2.4)`) | Tarjetas principales de servicio y modales |
+| `--shadow-soft` | `0 10px 30px -5px rgb(244 143 177 / 0.2)` | Elevación suave de tarjetas |
+| `--shadow-glow` | `0 12px 28px -4px rgb(194 24 91 / 0.28)` | Hover destacado en botones CTA |
+
+## Niveles de `src/components/ui/`
+
+| Nivel | Carpeta | Regla |
+|---|---|---|
+| Atoms | `ui/atoms/` | Componentes base de `shadcn/ui` (solo extensiones en `cva`) y átomos propios con `cva`, `data-slot` y `cn()`. |
+| Molecules | `ui/molecules/` | Composición acotada de átomos con una sola responsabilidad visual. |
+| Organisms | `ui/organisms/` | Secciones completas de la landing y módulos presentacionales del panel `/admin`. |
+| Templates | `ui/templates/` | `public-landing-layout`, `app-shell` y `auth-layout` (único lugar donde se renderiza el logo). |
+| Pages | `ui/pages/` | Prototipos ensamblados en Storybook (`tags: ['dev', '!autodocs']`). |

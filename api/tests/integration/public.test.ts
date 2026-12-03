@@ -71,4 +71,39 @@ describe("API pública", () => {
     expect((await post("203.0.113.5", valid)).status).toBe(429);
     expect((await post("203.0.113.6", valid)).status).toBe(201);
   });
+
+  it("agrupa las direcciones IPv6 de una misma subred /64", async () => {
+    for (let i = 1; i <= 10; i++) expect((await post(`2001:db8:1:1::${i}`, valid)).status).toBe(201);
+    expect((await post("2001:db8:1:1:abcd::1", valid)).status).toBe(429);
+    expect((await post("2001:db8:1:2::1", valid)).status).toBe(201);
+  });
+
+  it.each([
+    ["JSON mal formado", '{"clientName":"Camila",', 400],
+    ["cuerpo de más de 10kb", JSON.stringify({ ...valid, website: "a".repeat(11_000) }), 413],
+  ])("responde error de cliente ante %s", async (_label, body, status) => {
+    const res = await request(app)
+      .post("/api/v1/bookings/createPublic")
+      .set("X-Forwarded-For", `198.51.100.${status % 256}`)
+      .set("Content-Type", "application/json")
+      .send(body);
+    expect(res.status).toBe(status);
+    expect(res.body.success).toBe(false);
+    expect(mockDbQuery).not.toHaveBeenCalled();
+  });
+
+  it("un campo trampa muy largo tampoco se delata", async () => {
+    const res = await post("203.0.113.7", { ...valid, website: "a".repeat(2000) });
+    expect(res.status).toBe(201);
+    expect(mockDbQuery).not.toHaveBeenCalled();
+  });
+
+  it.each([
+    ["un solo emoji como nombre", { clientName: "🌸" }],
+    ["carácter nulo en el nombre", { clientName: "Ca\u0000mila" }],
+  ])("rechaza %s con 400", async (_label, change) => {
+    const res = await post("203.0.113.8", { ...valid, ...change });
+    expect(res.status).toBe(400);
+    expect(mockDbQuery).not.toHaveBeenCalled();
+  });
 });

@@ -1,6 +1,7 @@
 // src/middlewares/rateLimiter.ts
 import rateLimit from "express-rate-limit";
 import config from "../utils/config";
+import { rateLimitKey } from "../utils/rateLimitKey";
 
 export const generalLimiter = rateLimit({
   windowMs: config.rateLimit.windowMs,
@@ -32,6 +33,7 @@ export const bookingPublicLimiter = rateLimit({
   max: 10,
   standardHeaders: "draft-7",
   legacyHeaders: false,
+  keyGenerator: (req) => rateLimitKey(req.ip),
   message: {
     success: false,
     data: null,

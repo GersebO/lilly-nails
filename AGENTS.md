@@ -26,7 +26,7 @@ Este proyecto sigue los estándares del equipo. Léelos antes de cambiar una cap
 ## Verificación
 - Raíz: `node scripts/check-standards.mjs` (0 errores).
 - API: `yarn --cwd api typecheck` · `yarn --cwd api test`.
-- API contra BD real: `TEST_DB=1 yarn --cwd api test`, con un PostgreSQL desechable ya migrado en `127.0.0.1:5436` (usuario y base `lilly_test`; clave en `api/tests/setup.ts`). Nunca contra la base de Lilly.
+- API contra BD real: `TEST_DB=1 yarn --cwd api test`, con un PostgreSQL desechable, recién migrado y vacío, en `127.0.0.1:5436` (usuario y base `lilly_test`; clave en `api/tests/setup.ts`). Nunca contra la base de Lilly.
 - Datos iniciales: `yarn --cwd api db:seed` (idempotente).
 - Front: `yarn --cwd app typecheck` · `yarn --cwd app lint` · `yarn --cwd app test` · `yarn --cwd app build-storybook` (si tocaste ui).
 

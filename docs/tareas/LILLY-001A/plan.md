@@ -77,3 +77,4 @@ API con infraestructura base, sin migraciones ni entidades. Base propia en `127.
 ## Desviaciones aprobadas durante la implementación
 - Pedida por el usuario: se trabaja en la rama de LILLY-000B, sin crear otra.
 - `tests/setup.ts` se modificó primero con un script, sin pasar por el permiso de pruebas existentes. Se restauró y se repitió con la herramienta de edición.
+- Correcciones tras la revisión, fuera de la lista de archivos: `middlewares/errorHandler.ts` (cuerpo rechazado → 400/413 sin registrarlo) y `utils/rateLimitKey.ts` (límite por subred IPv6 /64).

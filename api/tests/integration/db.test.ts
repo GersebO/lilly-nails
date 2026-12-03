@@ -54,6 +54,19 @@ describe.skipIf(process.env.TEST_DB !== "1")("base de datos real", () => {
     expect((await SettingModel.getPublic()).whatsappPhone).toBe("56911111111");
   });
 
+  it("la galería pública respeta el orden y omite lo no publicado", async () => {
+    const [first, second] = await GalleryItemModel.getPublic();
+    await GalleryItemModel.upsert({ ...first, sortOrder: 99 });
+    await GalleryItemModel.upsert({ ...second, published: false });
+
+    const titles = (await GalleryItemModel.getPublic()).map((item) => item.title);
+
+    expect(titles).toHaveLength(7);
+    expect(titles).not.toContain(second.title);
+    expect(titles[0]).toBe("Frenchie Pink");
+    expect(titles[titles.length - 1]).toBe(first.title);
+  });
+
   it("guarda la solicitud como nueva, con copia del nombre y vacíos como null", async () => {
     const [service] = await ServiceModel.getPublic();
     const saved = await BookingRequestModel.createPublic({

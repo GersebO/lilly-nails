@@ -1,3 +1,4 @@
+// src/routers/index.ts
 // Registro central de rutas bajo /api/v1.
 import { Router } from "express";
 import bookingRequestRouter from "./bookingRequest";
